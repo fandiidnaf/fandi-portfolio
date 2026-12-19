@@ -68,14 +68,6 @@ const nextConfig: NextConfig = {
         source: "/oss/appcast-generator/:path*",
         destination: `${GITHUB_PAGES_ORIGIN}/appcast-generator/:path*`,
       },
-      {
-        source: "/oss/smart_sketch",
-        destination: `${GITHUB_PAGES_ORIGIN}/smart_sketch/`,
-      },
-      {
-        source: "/oss/smart_sketch/:path*",
-        destination: `${GITHUB_PAGES_ORIGIN}/smart_sketch/:path*`,
-      },
     ];
   },
 };

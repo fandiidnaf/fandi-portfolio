@@ -38,7 +38,7 @@ To expose another `https://fandiidnaf.github.io/<repo>/` site under `https://fan
 
 ## Redirecting `fandiidnaf.github.io` Root
 
-Because `fandiidnaf.github.io` serves project subpaths as origin (`/fastlane-handbook/`, `/appcast-generator/`, `/smart_sketch/`), keep `fandiidnaf/fandiidnaf.github.io` without a custom `CNAME` so Vercel rewrites never trigger a server-side loop, and redirect its root `index.html` straight to `https://fandiidnaf.dev/`:
+Because `fandiidnaf.github.io` serves open-source project subpaths as origin (`/fastlane-handbook/`, `/appcast-generator/`), keep `fandiidnaf/fandiidnaf.github.io` without a custom `CNAME` so Vercel rewrites never trigger a server-side loop, and redirect its root `index.html` straight to `https://fandiidnaf.dev/`:
 
 ```html
 <!doctype html>

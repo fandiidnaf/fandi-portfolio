@@ -123,7 +123,7 @@ export default function HomePage() {
               href="/work"
               className="inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-colors hover:text-accent-ink"
             >
-              <span>All 10 projects</span>
+              <span>All {projects.length} projects</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </ScrollReveal>

@@ -182,6 +182,48 @@ export const projects: ProjectItem[] = [
     },
   },
   {
+    slug: "smart-sketch",
+    title: "Smart Sketch",
+    tagline:
+      "Multi-page drafting notebook & offline handwriting math solver powered by ML Kit Digital Ink and a pure-Dart CAS engine.",
+    status: "published",
+    statusLabel: "Production",
+    role: "Creator & Solo Mobile Engineer",
+    organization: "Independent Release (fandiwork)",
+    period: "2026",
+    featured: false,
+    image: "/projects/smart-sketch.png",
+    imageKind: "screenshot",
+    summary:
+      "An offline-first drafting studio and handwriting math calculator built with Flutter 3.50.1 Clean Architecture, Drift (SQLite v2), Google ML Kit Digital Ink recognition, and a pure-Dart symbolic/numerical solver.",
+    problem:
+      "Handwriting OCR frequently misreads math symbols (such as x vs ×, 1 vs l, or ^ vs 7) and single-line calculators struggle with multi-page freehand notes, fractions, algebraic equations, and adaptive layouts across phones and tablets.",
+    architecture: [
+      "Structured strict 3-layer Clean Architecture across canvas, recognition, storage, notifications, and ads features with GetIt dependency injection, GoRouter, and fpdart Either error boundaries.",
+      "Built a multi-candidate OCR repair pipeline combining Google ML Kit Digital Ink Recognition with a pure-Dart CAS solver supporting exact fractions, implicit multiplication, trigonometry, factorials, logarithms, and linear/quadratic equation steps.",
+      "Migrated local persistence to Drift SQLite v2 storing multi-page canvases, graph/dot/blank rulings, and auto-scaled thumbnails, paired with PNG gallery export and local reminders.",
+      "Wrapped Unity Ads monetization behind a provider-agnostic AdProvider contract and upgraded Android to Gradle 9.9.4 / AGP 9.5.3 built-in Kotlin alongside adaptive Drafting Studio Material 3 UI.",
+    ],
+    outcomes: [
+      "Shipped v2.0.0 release package targeting Google Play Store (dev.fandiwork.smart_sketch) with bilingual English and Indonesian localization.",
+      "Verified adaptive layouts across compact portrait, landscape, and tablet window classes alongside clean static analysis and automated unit/widget test coverage.",
+    ],
+    stack: [
+      "Flutter 3.50.1",
+      "Clean Architecture",
+      "BLoC",
+      "Drift SQLite",
+      "Google ML Kit Digital Ink",
+      "Pure-Dart CAS",
+      "Unity Ads",
+    ],
+    links: {
+      playStore:
+        "https://play.google.com/store/apps/details?id=dev.fandiwork.smart_sketch",
+      website: "https://fandiidnaf.dev/oss/smart_sketch/",
+    },
+  },
+  {
     slug: "kolam-ulam",
     title: "Kolam Ulam",
     tagline:

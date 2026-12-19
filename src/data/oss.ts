@@ -138,23 +138,6 @@ export const ossProjects: OssProject[] = [
     githubUrl: "https://github.com/fandiidnaf/netbridge",
   },
   {
-    slug: "smart_sketch",
-    name: "Smart Sketch",
-    category: "flutter-package",
-    categoryLabel: "Flutter AI App",
-    summary:
-      "Handwriting and drawing math-solving Flutter application powered by Google ML Kit Digital Ink recognition.",
-    highlights: [
-      "Real-time digital ink stroke capture and expression evaluation.",
-      "Hosted app privacy & info page routed under fandiidnaf.dev/oss/smart_sketch/.",
-    ],
-    stack: ["Flutter", "Dart", "ML Kit Digital Ink"],
-    primaryUrl: "https://fandiidnaf.dev/oss/smart_sketch/",
-    primaryLabel: "Privacy Policy Page",
-    githubUrl: "https://github.com/fandiidnaf/smart_sketch",
-    hostedOnDomain: true,
-  },
-  {
     slug: "manual_suspense",
     name: "manual_suspense",
     category: "flutter-package",

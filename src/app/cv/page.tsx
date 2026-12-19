@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ArrowUpRight, FileDown } from "lucide-react";
 import { profile } from "@/data/profile";
 import { credentials, education, experiences } from "@/data/experience";
 import { cvDocuments, cvSummary, skillGroups } from "@/data/cv";
 import { ossProjects } from "@/data/oss";
+import { getProjectBySlug } from "@/data/projects";
 import { PrintButton } from "@/components/PrintButton";
 import { PageStage } from "@/components/PageStage";
 
@@ -15,6 +17,7 @@ export const metadata: Metadata = {
 
 export default function CvPage() {
   const highlightedOss = ossProjects.slice(0, 6);
+  const smartSketch = getProjectBySlug("smart-sketch");
 
   return (
     <PageStage
@@ -157,6 +160,34 @@ export default function CvPage() {
                   </div>
                 ))}
               </section>
+
+              {smartSketch && (
+                <section className="space-y-4">
+                  <h3 className="border-b border-hairline pb-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+                    Published Independent Applications
+                  </h3>
+                  <div className="space-y-1.5">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <Link
+                        href={`/work/${smartSketch.slug}`}
+                        className="inline-flex items-center gap-1 text-sm font-semibold text-ink hover:text-accent"
+                      >
+                        <span>{smartSketch.title} v2</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </Link>
+                      <span className="font-mono text-xs text-muted">
+                        Google Play Store
+                      </span>
+                    </div>
+                    <p className="text-sm leading-relaxed text-muted">
+                      {smartSketch.summary}
+                    </p>
+                    <p className="font-mono text-[11px] text-muted/90">
+                      {smartSketch.stack.join(" · ")}
+                    </p>
+                  </div>
+                </section>
+              )}
 
               <section className="space-y-4">
                 <h3 className="border-b border-hairline pb-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-accent">

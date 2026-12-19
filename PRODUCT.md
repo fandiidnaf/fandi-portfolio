@@ -22,7 +22,7 @@ A production Mobile & Flutter Engineer who builds his own platform and developer
 ## Operating Context
 
 - Accessed across desktop and mobile web browsers, often opened from ATS resume links (`https://fandiidnaf.dev`), LinkedIn, GitHub, or JetBrains Marketplace.
-- Consolidates public open-source GitHub Pages tools/docs (`fastlane-handbook`, `appcast-generator`, `smart_sketch`) directly under `fandiidnaf.dev/oss/<repo>/` via Vercel rewrites.
+- Consolidates public open-source GitHub Pages tools/docs (`fastlane-handbook`, `appcast-generator`) directly under `fandiidnaf.dev/oss/<repo>/` via Vercel rewrites, while self-hosting Smart Sketch's Google Play privacy policy directly at `/oss/smart_sketch/` and showcasing Smart Sketch v2 under shipped `/work`.
 - Syncs canonical CV data and downloadable ATS PDFs from `career-ops` (`/Users/fandi/career-ops-data`).
 
 ## Capabilities and Constraints

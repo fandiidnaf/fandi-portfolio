@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/work",
     "/oss",
+    "/oss/smart_sketch",
     "/about",
     "/cv",
     "/contact",
@@ -15,7 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${SITE_URL}${route}`,
     lastModified: now,
     changeFrequency: "monthly" as const,
-    priority: route === "" ? 1 : 0.8,
+    priority:
+      route === "" ? 1 : route === "/oss/smart_sketch" ? 0.4 : 0.8,
   }));
 
   const projectRoutes = projects.map((project) => ({
