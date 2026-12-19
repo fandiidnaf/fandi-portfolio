@@ -140,8 +140,8 @@ export default function HomePage() {
                 className="flex flex-col justify-between border border-hairline bg-canvas transition-colors hover:border-ink/40"
               >
                 <div>
-                  <div className="flex items-center justify-between border-b border-hairline bg-surface px-5 py-3">
-                    <span className="font-mono text-xs text-muted">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline bg-surface px-5 py-3">
+                    <span className="min-w-0 font-mono text-xs text-muted">
                       {project.organization}
                     </span>
                     <StatusPill
@@ -158,6 +158,7 @@ export default function HomePage() {
                             src={project.image}
                             alt={project.title}
                             fill
+                            loading="eager"
                             className="object-cover"
                             sizes="64px"
                           />
@@ -168,6 +169,7 @@ export default function HomePage() {
                             src={project.image}
                             alt={project.title}
                             fill
+                            loading="eager"
                             className="object-cover"
                             sizes="112px"
                           />

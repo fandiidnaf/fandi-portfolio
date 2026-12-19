@@ -30,7 +30,7 @@ export function Footer() {
     <footer className="no-print border-t border-hairline bg-surface">
       <div className="mx-auto max-w-6xl px-6 py-14">
         <div className="grid gap-10 md:grid-cols-12">
-          <div className="space-y-3 md:col-span-5">
+          <div className="space-y-3 md:col-span-4">
             <div className="flex items-center gap-2.5 text-base font-semibold tracking-tight text-ink">
               <span className="inline-block h-2.5 w-2.5 bg-accent" aria-hidden="true" />
               <span>{profile.name}</span>
@@ -66,7 +66,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="space-y-3 md:col-span-3">
+          <div className="space-y-3 md:col-span-4">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-ink">
               Hosted Under Domain
             </h2>
@@ -77,7 +77,7 @@ export function Footer() {
                     href={tool.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-muted transition-colors hover:text-accent"
+                    className="inline-flex items-center gap-1 whitespace-nowrap text-muted transition-colors hover:text-accent"
                   >
                     <span>{tool.label}</span>
                     <ArrowUpRight className="h-3 w-3 shrink-0" />

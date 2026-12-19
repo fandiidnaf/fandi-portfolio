@@ -26,11 +26,11 @@ export const ossProjects: OssProject[] = [
     category: "ide-plugin",
     categoryLabel: "JetBrains Marketplace Plugin",
     summary:
-      "Native Kotlin plugin for Android Studio and IntelliJ IDEA providing a side-by-side multi-locale `.arb` translation table, ICU MessageFormat validation quick-fixes, and one-action Dart string extraction.",
+      "Native Kotlin plugin for Android Studio and IntelliJ IDEA providing a side-by-side multi-locale .arb translation table, ICU MessageFormat validation quick-fixes, and one-action Dart string extraction.",
     highlights: [
       "Visual Text | Split | Table editor with immediate auto-save, undo/redo, and CSV import/export.",
       "ICU MessageFormat checks for plural, select, selectordinal, and placeholder metadata.",
-      "Direct Cmd+Click navigation between Dart localization calls and `.arb` entries.",
+      "Direct Cmd+Click navigation between Dart localization calls and .arb entries.",
     ],
     stack: ["Kotlin", "IntelliJ Platform SDK", "ICU MessageFormat", "Flutter l10n"],
     image: "/oss/arb-studio-table.png",
@@ -44,9 +44,9 @@ export const ossProjects: OssProject[] = [
     category: "ide-plugin",
     categoryLabel: "IDE Plugin (KMP / Android / JVM)",
     summary:
-      "Multi-repository Gradle dependency, plugin, and BOM manager inside Android Studio and IntelliJ IDEA supporting Kotlin Multiplatform (KMP), Android, JVM, and `libs.versions.toml`.",
+      "Multi-repository Gradle dependency, plugin, and BOM manager inside Android Studio and IntelliJ IDEA supporting Kotlin Multiplatform (KMP), Android, JVM, and libs.versions.toml.",
     highlights: [
-      "Inspects and manages version catalogs (`libs.versions.toml`) across multi-module Gradle builds.",
+      "Inspects and manages version catalogs (libs.versions.toml) across multi-module Gradle builds.",
       "Built for Kotlin Multiplatform, Android, and JVM repository workflows.",
     ],
     stack: ["Kotlin", "IntelliJ Platform SDK", "Gradle Kotlin DSL", "KMP", "Android"],
@@ -60,7 +60,7 @@ export const ossProjects: OssProject[] = [
     category: "web-tool",
     categoryLabel: "Engineering Field Guide",
     summary:
-      "Comprehensive, high-density documentation and API reference for automating Android and iOS build, signing, and store release pipelines with Fastlane—served directly under `fandiidnaf.dev`.",
+      "Comprehensive, high-density documentation and API reference for automating Android and iOS build, signing, and store release pipelines with Fastlane—served directly under fandiidnaf.dev.",
     highlights: [
       "Covers Match code signing, multi-flavor lanes, Play Console & App Store Connect automation.",
       "Hosted under fandiidnaf.dev/fastlane-handbook/ via domain rewrites.",
@@ -77,7 +77,7 @@ export const ossProjects: OssProject[] = [
     category: "web-tool",
     categoryLabel: "Web Utility (Flutter Web)",
     summary:
-      "Interactive web utility for generating Sparkle and `flutter_upgrader` compatible `appcast.xml` release feeds—served directly under `fandiidnaf.dev`.",
+      "Interactive web utility for generating Sparkle and flutter_upgrader compatible appcast.xml release feeds—served directly under fandiidnaf.dev.",
     highlights: [
       "Generates validated XML update feeds for desktop and mobile `flutter_upgrader` setups.",
       "Hosted under fandiidnaf.dev/appcast-generator/ via domain rewrites.",
@@ -111,7 +111,7 @@ export const ossProjects: OssProject[] = [
     category: "ide-plugin",
     categoryLabel: "Upstream Fork",
     summary:
-      "Maintained custom fork of `flutter/dart-intellij-third-party` resolving missing Quick Documentation popups on named arguments and field-formal parameters under Dart SDK LSP completion.",
+      "Maintained custom fork of flutter/dart-intellij-third-party resolving missing Quick Documentation popups on named arguments and field-formal parameters under Dart SDK LSP completion.",
     highlights: [
       "Fixes Quick Documentation visibility across both legacy and LSP completion pipelines.",
       "Tracked against upstream IntelliJ Platform 2025/2026 and Gradle 9.9.4-all.",
@@ -129,7 +129,7 @@ export const ossProjects: OssProject[] = [
     summary:
       "Lightweight user-space network sharing gateway for macOS written in Go, enabling instant Wi-Fi, Ethernet, and VPN connection sharing to phones and laptops via QR code and CLI.",
     highlights: [
-      "Distributed via Homebrew (`fandiidnaf/homebrew-tap`).",
+      "Distributed via Homebrew (fandiidnaf/homebrew-tap).",
       "Simplifies device testing behind corporate or VPN network configurations.",
     ],
     stack: ["Go", "macOS Networking", "CLI", "Homebrew"],

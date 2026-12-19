@@ -123,7 +123,7 @@ export default async function ProjectDetailPage({
             </div>
           )}
 
-          <div className="mt-12 grid gap-10">
+          <div className="mt-12 grid min-w-0 gap-10">
             <div className="space-y-3">
               <h2 className="text-xl font-semibold text-ink">Overview</h2>
               <p className="max-w-[68ch] text-base leading-relaxed text-muted">
@@ -179,7 +179,7 @@ export default async function ProjectDetailPage({
             </div>
 
             {project.showsPartnerMatrix && (
-              <div className="space-y-4 border-t border-hairline pt-8">
+              <div className="min-w-0 space-y-4 border-t border-hairline pt-8">
                 <h2 className="text-xl font-semibold text-ink">
                   Selected Public Partner Distributions
                 </h2>
