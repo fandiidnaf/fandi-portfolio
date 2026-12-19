@@ -1,16 +1,31 @@
-# React + Vite
+# `fandiidnaf.dev` — Moh. Dwi Afandi
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Multi-page engineering portfolio, architectural case-study showcase, open-source tooling index, interactive web CV, and unified domain gateway built with **Next.js 16 (App Router)**, **React 19**, **Tailwind CSS v4**, and **Bun**.
 
-Currently, two official plugins are available:
+## Quick Start
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+bun install
+bun run dev
+```
 
-## React Compiler
+Open [http://localhost:3000](http://localhost:3000).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Verification
 
-## Expanding the ESLint configuration
+```bash
+bun run typecheck
+bun run lint
+bun run build
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Documentation Index
+
+- [AGENTS.md](AGENTS.md) — Operating contract, privacy boundaries, and verification rules
+- [PRODUCT.md](PRODUCT.md) — Product truth, audience, positioning, and evidence boundaries
+- [DESIGN.md](DESIGN.md) — Visual design system and component guidelines
+- [docs/architecture.md](docs/architecture.md) — App Router structure, typed data layer, and Vercel rewrites
+- [docs/content-guide.md](docs/content-guide.md) — How to add/update projects, partner brands, OSS tools, and experience
+- [docs/domains-and-deployment.md](docs/domains-and-deployment.md) — Git branches, Vercel deployment, env vars, and domain consolidation
+- [docs/career-ops-sync.md](docs/career-ops-sync.md) — Syncing canonical CV data and ATS PDFs from `career-ops`
+- [.agents/skills/portfolio-ops/SKILL.md](.agents/skills/portfolio-ops/SKILL.md) — AI maintenance skill for routine portfolio updates
