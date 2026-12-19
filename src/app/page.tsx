@@ -13,6 +13,7 @@ import {
   MotionListItem,
   ScrollReveal,
 } from "@/components/MotionPrimitives";
+import { TypewriterHeadline } from "@/components/TypewriterHeadline";
 
 export default function HomePage() {
   const featuredProjects = projects.filter((p) => p.featured);
@@ -35,23 +36,19 @@ export default function HomePage() {
                 </div>
               </HeroReveal>
 
-              <HeroReveal delay={0.09} className="space-y-5">
-                <h1 className="max-w-2xl text-4xl leading-[1.08] font-semibold tracking-tight text-ink sm:text-5xl lg:text-6xl">
-                  Mobile systems &amp;{" "}
-                  <span className="font-serif font-normal italic text-accent">
-                    developer tooling
-                  </span>{" "}
-                  built for production.
-                </h1>
-                <p className="max-w-[65ch] text-base leading-relaxed text-muted sm:text-lg">
-                  Hi, I&apos;m {profile.name} — a {profile.role} shipping
-                  multi-brand white-label Flutter platforms across 60 partner
-                  Google Play and App Store distributions, native Android/iOS
-                  integrations, and JetBrains Marketplace IDE plugins.
-                </p>
-              </HeroReveal>
+              <div className="space-y-5">
+                <TypewriterHeadline />
+                <HeroReveal delay={1.05} fromOpacity={0}>
+                  <p className="max-w-[65ch] text-base leading-relaxed text-muted sm:text-lg">
+                    Hi, I&apos;m {profile.name} — a {profile.role} shipping
+                    multi-brand white-label Flutter platforms across 60 partner
+                    Google Play and App Store distributions, native Android/iOS
+                    integrations, and JetBrains Marketplace IDE plugins.
+                  </p>
+                </HeroReveal>
+              </div>
 
-              <HeroReveal delay={0.16}>
+              <HeroReveal delay={1.25} fromOpacity={0}>
                 <div className="flex flex-wrap items-center gap-3">
                   <Link
                     href="/work"

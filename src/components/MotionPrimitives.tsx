@@ -12,15 +12,17 @@ export function MotionProvider({ children }: { children: ReactNode }) {
 export function HeroReveal({
   children,
   delay = 0,
+  fromOpacity = 0.9,
   className,
 }: {
   children: ReactNode;
   delay?: number;
+  fromOpacity?: number;
   className?: string;
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0.9, y: 10 }}
+      initial={{ opacity: fromOpacity, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, delay, ease: EASE_ARCHITECTURAL }}
       className={className}
