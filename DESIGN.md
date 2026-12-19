@@ -37,5 +37,6 @@
 3. **No Uniform Icon-Card Grids or Nested Cards:** Vary layout rhythm across bands—asymmetric two-column hero, featured visual case studies, scannable ledger tables for partner brands and OSS tools, and clean prose columns.
 4. **No Single-Side Colored Bars:** Use full `1px` borders or subtle surface shifts, never thick vertical bars along the left edge of rounded cards.
 5. **Authentic Imagery Only:** Every project thumbnail and tool preview comes from real app captures or repository screenshots under `public/projects/` and `public/oss/`. Zero stock avatar photos or AI-generated placeholder quotes.
-6. **Single Consistent Iconography:** Use `lucide-react` (`1.5px` stroke) alongside clean minimal brand marks (GitHub, Play Store, App Store).
-7. **Accessible & Reduced-Motion Safe:** Explicit `:focus-visible` outlines in `--accent-primary`, `tabular-nums` for dates/counts, and respect `prefers-reduced-motion`.
+6. **Single Consistent Iconography:** Use `lucide-react` (`1.5px` stroke) alongside clean minimal brand marks and the `MDA` monogram (`public/icon-web.png`).
+7. **Purposeful Motion (`motion`):** Use `<MotionConfig reducedMotion="user">`, smooth architectural deceleration (`cubic-bezier(0.16, 1, 0.3, 1)`), shared `layoutId` indicators for active navigation and filter tabs, and child-surface hover elevation (`.card-frame:hover .card-surface`) so pointer edges never flicker.
+8. **Accessible & Reduced-Motion Safe:** Explicit `:focus-visible` outlines in `--accent-primary`, `tabular-nums` for dates/counts, and respect `prefers-reduced-motion`.

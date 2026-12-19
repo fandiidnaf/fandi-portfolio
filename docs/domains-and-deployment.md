@@ -35,3 +35,22 @@ To expose another `https://fandiidnaf.github.io/<repo>/` site under `https://fan
 2. Add two rewrite rules (`/<repo>` and `/<repo>/:path*`) in `next.config.ts`.
 3. Add the project entry in `src/data/oss.ts` pointing to `https://fandiidnaf.dev/<repo>/`.
 4. Run `bun run build` and test the live preview route.
+
+## Redirecting `fandiidnaf.github.io` Root
+
+Because `fandiidnaf.github.io` hosts project subpaths (`/fastlane-handbook/`, `/appcast-generator/`, `/smart_sketch/`), keep its GitHub Pages root repo (`fandiidnaf/fandiidnaf.github.io`) without a custom `CNAME` so project subpath URLs remain intact for Vercel rewrites, and update its root `index.html` to redirect visitors straight to `https://fandiidnaf.dev/`:
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content="0; url=https://fandiidnaf.dev/" />
+    <link rel="canonical" href="https://fandiidnaf.dev/" />
+    <title>Redirecting to fandiidnaf.dev</title>
+  </head>
+  <body>
+    <p>Redirecting to <a href="https://fandiidnaf.dev/">https://fandiidnaf.dev/</a>...</p>
+  </body>
+</html>
+```
