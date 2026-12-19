@@ -30,15 +30,15 @@ Note: `.env.local` is git-ignored. When migrating from v1 (`VITE_EMAILJS_*`), re
 
 ## Adding a New GitHub Pages Rewrite
 
-To expose another `https://fandiidnaf.github.io/<repo>/` site under `https://fandiidnaf.dev/<repo>/`:
-1. Confirm the upstream GitHub Pages build resolves assets under `/<repo>/` (e.g., `<base href="/<repo>/">` or Astro `base: "/<repo>"`).
-2. Add two rewrite rules (`/<repo>` and `/<repo>/:path*`) in `next.config.ts`.
-3. Add the project entry in `src/data/oss.ts` pointing to `https://fandiidnaf.dev/<repo>/`.
-4. Run `bun run build` and test the live preview route.
+To expose another `https://fandiidnaf.github.io/<repo>/` site under `https://fandiidnaf.dev/oss/<repo>/`:
+1. Configure the upstream GitHub Pages build base path under `/oss/<repo>/` (e.g., `--base-href "/oss/<repo>/"` or Astro `base: "/oss/<repo>"`), plus an optional host check redirecting `window.location.hostname === "fandiidnaf.github.io"` to `https://fandiidnaf.dev/oss/<repo>/`.
+2. Add two rewrite rules (`/oss/<repo>` and `/oss/<repo>/:path*`) in `next.config.ts`.
+3. Add the project entry in `src/data/oss.ts` pointing to `https://fandiidnaf.dev/oss/<repo>/`.
+4. Run `bun run build` and verify the live route.
 
 ## Redirecting `fandiidnaf.github.io` Root
 
-Because `fandiidnaf.github.io` hosts project subpaths (`/fastlane-handbook/`, `/appcast-generator/`, `/smart_sketch/`), keep its GitHub Pages root repo (`fandiidnaf/fandiidnaf.github.io`) without a custom `CNAME` so project subpath URLs remain intact for Vercel rewrites, and update its root `index.html` to redirect visitors straight to `https://fandiidnaf.dev/`:
+Because `fandiidnaf.github.io` serves project subpaths as origin (`/fastlane-handbook/`, `/appcast-generator/`, `/smart_sketch/`), keep `fandiidnaf/fandiidnaf.github.io` without a custom `CNAME` so Vercel rewrites never trigger a server-side loop, and redirect its root `index.html` straight to `https://fandiidnaf.dev/`:
 
 ```html
 <!doctype html>

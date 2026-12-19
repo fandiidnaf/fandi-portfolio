@@ -35,12 +35,12 @@ All portfolio content lives in `src/data/` as strongly typed TypeScript modules 
 
 ## Domain Consolidation via Next.js Rewrites
 
-`next.config.ts` maps selected `fandiidnaf.github.io` project subpaths onto `https://fandiidnaf.dev/<repo>/`:
-- `/fastlane-handbook` and `/fastlane-handbook/:path*` → `https://fandiidnaf.github.io/fastlane-handbook/:path*`
-- `/appcast-generator` and `/appcast-generator/:path*` → `https://fandiidnaf.github.io/appcast-generator/:path*`
-- `/smart_sketch` and `/smart_sketch/:path*` → `https://fandiidnaf.github.io/smart_sketch/:path*`
+`next.config.ts` maps selected `fandiidnaf.github.io` project subpaths under `https://fandiidnaf.dev/oss/<repo>/` (and permanently redirects legacy top-level `/<repo>` and `/opensource/...` paths to `/oss/...`):
+- `/oss/fastlane-handbook` and `/oss/fastlane-handbook/:path*` → `https://fandiidnaf.github.io/fastlane-handbook/:path*`
+- `/oss/appcast-generator` and `/oss/appcast-generator/:path*` → `https://fandiidnaf.github.io/appcast-generator/:path*`
+- `/oss/smart_sketch` and `/oss/smart_sketch/:path*` → `https://fandiidnaf.github.io/smart_sketch/:path*`
 
-Because Astro Starlight (`fastlane-handbook`) and Flutter Web (`appcast-generator`) already build with `/<repo>/` base paths, path-based rewrites serve CSS, JS, fonts, and sub-routes cleanly under `fandiidnaf.dev` without modifying upstream repositories.
+Because Astro Starlight (`fastlane-handbook`) and Flutter Web (`appcast-generator`) build with `/oss/<repo>/` base paths—paired with a host check redirecting direct `fandiidnaf.github.io/<repo>/` visits to `fandiidnaf.dev/oss/<repo>/`—CSS, JS, fonts, and sub-routes resolve seamlessly under `fandiidnaf.dev`.
 
 ## Root Public Files
 
