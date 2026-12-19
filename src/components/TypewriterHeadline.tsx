@@ -13,6 +13,7 @@ interface TypewriterHeadlineProps {
   segments: TypewriterSegment[];
   className?: string;
   forceComplete?: boolean;
+  onProgress?: (ratio: number) => void;
   onComplete?: () => void;
 }
 
@@ -36,19 +37,32 @@ export function TypewriterHeadline({
   segments,
   className = "max-w-2xl text-4xl leading-[1.08] font-semibold tracking-tight text-ink sm:text-5xl lg:text-6xl",
   forceComplete = false,
+  onProgress,
   onComplete,
 }: TypewriterHeadlineProps) {
   const prefersReducedMotion = useReducedMotion();
   const fullText = segments.map((s) => s.text).join("");
   const totalChars = fullText.length;
+  const accentOffsetsKey = segments
+    .reduce<{ pos: number; offsets: number[] }>(
+      (acc, seg) => {
+        if (seg.accent && acc.pos > 0) acc.offsets.push(acc.pos);
+        acc.pos += seg.text.length;
+        return acc;
+      },
+      { pos: 0, offsets: [] },
+    )
+    .offsets.join(",");
 
   const [charCount, setCharCount] = useState<number>(0);
   const [done, setDone] = useState<boolean>(false);
   const [showCaret, setShowCaret] = useState<boolean>(true);
+  const onProgressRef = useRef(onProgress);
   const onCompleteRef = useRef(onComplete);
   useEffect(() => {
+    onProgressRef.current = onProgress;
     onCompleteRef.current = onComplete;
-  }, [onComplete]);
+  }, [onProgress, onComplete]);
 
   useEffect(() => {
     let timeoutId: ReturnType<typeof setTimeout> | undefined;
@@ -59,10 +73,11 @@ export function TypewriterHeadline({
       if (cancelled) return;
       setCharCount(totalChars);
       setDone(true);
+      onProgressRef.current?.(1);
       onCompleteRef.current?.();
       fadeId = setTimeout(() => {
         if (!cancelled) setShowCaret(false);
-      }, 950);
+      }, 1100);
     };
 
     const startTimer = setTimeout(() => {
@@ -71,30 +86,51 @@ export function TypewriterHeadline({
         setCharCount(totalChars);
         setDone(true);
         setShowCaret(false);
+        onProgressRef.current?.(1);
         onCompleteRef.current?.();
         return;
       }
 
-      // Adaptive total typing duration: ~500ms for short titles, ~1050ms for long titles
-      const targetDurationMs = Math.min(Math.max(totalChars * 19, 480), 1050);
+      // Editorial luxury tempo (~38ms/char weighted cadence, ~1.25s–1.9s total)
+      const targetDurationMs = Math.min(Math.max(totalChars * 38, 1250), 1900);
       const baseStepMs = targetDurationMs / Math.max(totalChars, 1);
+      const accentStarts = new Set(
+        accentOffsetsKey
+          ? accentOffsetsKey.split(",").map((n) => Number.parseInt(n, 10))
+          : [],
+      );
 
       let current = 0;
       const step = () => {
         if (cancelled) return;
         current += 1;
         setCharCount(current);
+        onProgressRef.current?.(current / totalChars);
 
         if (current < totalChars) {
           const ch = fullText[current - 1];
-          const modifier = ch === "&" ? 2.1 : ch === " " ? 1.15 : 0.92;
-          timeoutId = setTimeout(step, Math.max(10, Math.round(baseStepMs * modifier)));
+          const isAccentBoundary = accentStarts.has(current);
+          const cadenceWave = current % 3 === 0 ? 0.96 : 0.88;
+          const modifier =
+            ch === "&" || ch === "." || ch === "—"
+              ? 2.4
+              : ch === "," || ch === ":"
+                ? 1.8
+                : isAccentBoundary
+                  ? 1.85
+                  : ch === " "
+                    ? 1.32
+                    : cadenceWave;
+          timeoutId = setTimeout(
+            step,
+            Math.max(18, Math.round(baseStepMs * modifier)),
+          );
         } else {
           completeNow();
         }
       };
 
-      timeoutId = setTimeout(step, 50);
+      timeoutId = setTimeout(step, 110);
     }, 0);
 
     return () => {
@@ -103,7 +139,7 @@ export function TypewriterHeadline({
       if (timeoutId) clearTimeout(timeoutId);
       if (fadeId) clearTimeout(fadeId);
     };
-  }, [fullText, totalChars, prefersReducedMotion, forceComplete]);
+  }, [fullText, totalChars, accentOffsetsKey, prefersReducedMotion, forceComplete]);
 
   return (
     <h1 className={`relative ${className}`}>

@@ -23,24 +23,24 @@ function BlueprintSkeleton() {
   return (
     <div
       aria-hidden="true"
-      className="mx-auto max-w-6xl space-y-6 px-6 py-12"
+      className="mx-auto max-w-6xl space-y-6 px-6 py-12 opacity-75 [mask-image:linear-gradient(to_bottom,black_55%,transparent_100%)]"
     >
-      <div className="flex items-center justify-between border border-hairline bg-surface px-5 py-4">
-        <div className="h-4 w-48 animate-pulse bg-subtle" />
-        <div className="h-4 w-24 animate-pulse bg-subtle" />
+      <div className="flex items-center justify-between border border-hairline/70 bg-surface/70 px-5 py-4">
+        <div className="h-3.5 w-48 animate-pulse bg-subtle/80" />
+        <div className="h-3.5 w-24 animate-pulse bg-subtle/70" />
       </div>
       <div className="grid gap-6 md:grid-cols-2">
-        <div className="space-y-4 border border-hairline bg-surface p-6">
-          <div className="h-32 w-full animate-pulse border border-hairline bg-subtle/70" />
-          <div className="h-5 w-2/3 animate-pulse bg-subtle" />
-          <div className="h-3.5 w-full animate-pulse bg-subtle/80" />
-          <div className="h-3.5 w-4/5 animate-pulse bg-subtle/80" />
+        <div className="space-y-4 border border-hairline/70 bg-surface/70 p-6">
+          <div className="h-32 w-full animate-pulse border border-hairline/60 bg-subtle/50" />
+          <div className="h-4 w-2/3 animate-pulse bg-subtle/75" />
+          <div className="h-3 w-full animate-pulse bg-subtle/60" />
+          <div className="h-3 w-4/5 animate-pulse bg-subtle/60" />
         </div>
-        <div className="space-y-4 border border-hairline bg-surface p-6">
-          <div className="h-32 w-full animate-pulse border border-hairline bg-subtle/70" />
-          <div className="h-5 w-1/2 animate-pulse bg-subtle" />
-          <div className="h-3.5 w-full animate-pulse bg-subtle/80" />
-          <div className="h-3.5 w-3/4 animate-pulse bg-subtle/80" />
+        <div className="space-y-4 border border-hairline/70 bg-surface/70 p-6">
+          <div className="h-32 w-full animate-pulse border border-hairline/60 bg-subtle/50" />
+          <div className="h-4 w-1/2 animate-pulse bg-subtle/75" />
+          <div className="h-3 w-full animate-pulse bg-subtle/60" />
+          <div className="h-3 w-3/4 animate-pulse bg-subtle/60" />
         </div>
       </div>
     </div>
@@ -58,12 +58,12 @@ export function PageStage({
   children,
 }: PageStageProps) {
   const prefersReducedMotion = useReducedMotion();
-  const [revealed, setRevealed] = useState(false);
+  const [progress, setProgress] = useState(0);
   const [forceComplete, setForceComplete] = useState(false);
 
   const revealNow = useCallback(() => {
     setForceComplete(true);
-    setRevealed(true);
+    setProgress(1);
   }, []);
 
   useEffect(() => {
@@ -72,10 +72,10 @@ export function PageStage({
       return () => clearTimeout(t);
     }
 
-    // Safety ceiling so throttled background tabs never leave content hidden
+    // Safety ceiling beyond the 1.9s max headline duration so throttled tabs never stall
     const fallback = setTimeout(() => {
-      setRevealed(true);
-    }, 1500);
+      setProgress(1);
+    }, 2600);
 
     const onScroll = () => {
       if (window.scrollY > 16) revealNow();
@@ -96,10 +96,12 @@ export function PageStage({
     };
   }, [prefersReducedMotion, revealNow]);
 
-  const showRealContent = revealed || Boolean(prefersReducedMotion);
+  const isImmediate = Boolean(prefersReducedMotion) || forceComplete;
+  const headerStageReady = isImmediate || progress >= 0.55;
+  const bodyStageReady = isImmediate || progress >= 0.8;
 
   return (
-    <div onClick={() => !showRealContent && revealNow()}>
+    <div onClick={() => !bodyStageReady && revealNow()}>
       <section className={`blueprint-grid border-b border-hairline ${headerClassName}`}>
         <div className={`mx-auto ${headerWidthClass} px-6 py-14 md:py-20`}>
           <div
@@ -115,17 +117,20 @@ export function PageStage({
                 segments={segments}
                 className={headlineClassName}
                 forceComplete={forceComplete}
-                onComplete={() => setRevealed(true)}
+                onProgress={(ratio) =>
+                  setProgress((prev) => (ratio > prev ? ratio : prev))
+                }
+                onComplete={() => setProgress(1)}
               />
               {headerBelowHeadline && (
                 <motion.div
                   initial={false}
                   animate={{
-                    opacity: showRealContent ? 1 : 0,
-                    y: showRealContent ? 0 : 8,
+                    opacity: headerStageReady ? 1 : 0,
+                    y: headerStageReady ? 0 : 10,
                   }}
-                  transition={{ duration: 0.42, ease: EASE_ARCHITECTURAL }}
-                  className={showRealContent ? "" : "pointer-events-none"}
+                  transition={{ duration: 0.72, ease: EASE_ARCHITECTURAL }}
+                  className={headerStageReady ? "" : "pointer-events-none"}
                 >
                   {headerBelowHeadline}
                 </motion.div>
@@ -133,23 +138,42 @@ export function PageStage({
             </div>
 
             {headerAside && (
-              <motion.div
-                initial={false}
-                animate={{
-                  opacity: showRealContent ? 1 : 0.08,
-                  y: showRealContent ? 0 : 10,
-                }}
-                transition={{
-                  duration: 0.48,
-                  delay: showRealContent ? 0.06 : 0,
-                  ease: EASE_ARCHITECTURAL,
-                }}
-                className={`lg:col-span-5 ${
-                  showRealContent ? "" : "pointer-events-none"
-                }`}
-              >
-                {headerAside}
-              </motion.div>
+              <div className="relative lg:col-span-5">
+                <AnimatePresence>
+                  {!headerStageReady && (
+                    <motion.div
+                      key="aside-wireframe"
+                      aria-hidden="true"
+                      initial={{ opacity: 0.75 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.55, ease: EASE_ARCHITECTURAL }}
+                      className="pointer-events-none absolute inset-0 border border-hairline/70 bg-surface/55 p-4"
+                    >
+                      <div className="h-[64%] w-full animate-pulse border border-hairline/50 bg-subtle/55" />
+                      <div className="mt-4 space-y-3">
+                        <div className="h-3 w-full animate-pulse bg-subtle/65" />
+                        <div className="h-3 w-5/6 animate-pulse bg-subtle/55" />
+                        <div className="h-3 w-2/3 animate-pulse bg-subtle/55" />
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+                <motion.div
+                  initial={false}
+                  animate={{
+                    opacity: headerStageReady ? 1 : 0,
+                    y: headerStageReady ? 0 : 10,
+                  }}
+                  transition={{
+                    duration: 0.75,
+                    delay: headerStageReady ? 0.08 : 0,
+                    ease: EASE_ARCHITECTURAL,
+                  }}
+                  className={headerStageReady ? "" : "pointer-events-none"}
+                >
+                  {headerAside}
+                </motion.div>
+              </div>
             )}
           </div>
         </div>
@@ -157,13 +181,13 @@ export function PageStage({
 
       <div className="relative">
         <AnimatePresence>
-          {!showRealContent && (
+          {!bodyStageReady && (
             <motion.div
               key="stage-skeleton"
-              initial={{ opacity: 0.9 }}
+              initial={{ opacity: 0.8 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.25, ease: EASE_ARCHITECTURAL }}
-              className="pointer-events-none absolute inset-x-0 top-0 z-10 bg-canvas/95"
+              transition={{ duration: 0.6, ease: EASE_ARCHITECTURAL }}
+              className="pointer-events-none absolute inset-x-0 top-0 z-10 bg-canvas/85"
             >
               <BlueprintSkeleton />
             </motion.div>
@@ -173,11 +197,11 @@ export function PageStage({
         <motion.div
           initial={false}
           animate={{
-            opacity: showRealContent ? 1 : 0,
-            y: showRealContent ? 0 : 10,
+            opacity: bodyStageReady ? 1 : 0,
+            y: bodyStageReady ? 0 : 12,
           }}
-          transition={{ duration: 0.45, ease: EASE_ARCHITECTURAL }}
-          className={showRealContent ? "" : "pointer-events-none"}
+          transition={{ duration: 0.85, ease: EASE_ARCHITECTURAL }}
+          className={bodyStageReady ? "" : "pointer-events-none"}
         >
           {children}
         </motion.div>
