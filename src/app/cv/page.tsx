@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default function CvPage() {
-  const highlightedOss = ossProjects.slice(0, 4);
+  const highlightedOss = ossProjects.slice(0, 6);
 
   return (
     <PageStage
@@ -155,9 +155,9 @@ export default function CvPage() {
                 <h3 className="border-b border-hairline pb-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-accent">
                   Open Source &amp; Engineering Projects
                 </h3>
-                <div className="space-y-3">
+                <div className="space-y-4">
                   {highlightedOss.map((item) => (
-                    <div key={item.slug} className="space-y-1">
+                    <div key={item.slug} className="space-y-1.5">
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
                         <a
                           href={item.primaryUrl}
@@ -174,6 +174,16 @@ export default function CvPage() {
                       </div>
                       <p className="text-sm leading-relaxed text-muted">
                         {item.summary}
+                      </p>
+                      {item.highlights.length > 0 && (
+                        <ul className="list-disc space-y-1 pl-5 text-xs leading-relaxed text-muted">
+                          {item.highlights.map((point, idx) => (
+                            <li key={idx}>{point}</li>
+                          ))}
+                        </ul>
+                      )}
+                      <p className="font-mono text-[11px] text-muted/90">
+                        {item.stack.join(" · ")}
                       </p>
                     </div>
                   ))}
