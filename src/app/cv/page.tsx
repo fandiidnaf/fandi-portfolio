@@ -10,7 +10,7 @@ import { PageStage } from "@/components/PageStage";
 export const metadata: Metadata = {
   title: "Curriculum Vitae",
   description:
-    "Interactive ATS-aligned web resume and downloadable PDF versions for Moh. Dwi Afandi — Mobile & Flutter Engineer.",
+    "Interactive web resume and downloadable PDF versions for Moh. Dwi Afandi — Mobile & Flutter Engineer.",
 };
 
 export default function CvPage() {
@@ -26,9 +26,10 @@ export default function CvPage() {
         <div className="space-y-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <p className="max-w-xl text-sm leading-relaxed text-muted">
-              Synchronized directly with verified career records. Download
-              either the single-page ATS resume or the extended two-page CV
-              below.
+              Mobile &amp; Flutter Engineer focused on multi-brand production
+              apps, Flutter Web ERPs, and developer tooling. Download the
+              concise one-page resume or the extended two-page CV, or read the
+              full interactive version below.
             </p>
             <PrintButton />
           </div>
@@ -44,8 +45,14 @@ export default function CvPage() {
                     <h2 className="text-base font-semibold text-ink">
                       {doc.title}
                     </h2>
-                    <span className="border border-live/30 bg-live-bg px-2 py-0.5 font-mono text-xs text-live">
-                      {doc.atsScore}
+                    <span
+                      className={`border px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider ${
+                        doc.featured
+                          ? "border-accent/25 bg-accent/5 text-accent"
+                          : "border-hairline bg-canvas text-muted"
+                      }`}
+                    >
+                      {doc.badge}
                     </span>
                   </div>
                   <p className="text-xs leading-relaxed text-muted">

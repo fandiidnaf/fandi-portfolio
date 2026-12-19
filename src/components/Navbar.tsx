@@ -75,7 +75,7 @@ export function Navbar() {
             className="inline-flex h-9 items-center gap-2 border border-ink bg-ink px-3.5 text-xs font-medium text-canvas transition-all duration-150 hover:border-accent hover:bg-accent hover:text-white active:scale-[0.98]"
           >
             <FileDown className="h-3.5 w-3.5" strokeWidth={1.7} />
-            <span>ATS Resume</span>
+            <span>Resume</span>
           </a>
         </div>
 
@@ -130,7 +130,7 @@ export function Navbar() {
                 className="mt-3 inline-flex h-10 items-center justify-center gap-2 bg-ink px-4 text-sm font-medium text-canvas"
               >
                 <FileDown className="h-4 w-4" strokeWidth={1.7} />
-                <span>Download ATS Resume (PDF)</span>
+                <span>Download Resume (PDF)</span>
               </a>
             </nav>
           </motion.div>

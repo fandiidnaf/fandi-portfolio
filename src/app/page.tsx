@@ -61,7 +61,7 @@ export default function HomePage() {
               className="inline-flex h-11 items-center gap-2 px-3 text-sm font-medium text-muted underline decoration-hairline underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
             >
               <FileText className="h-4 w-4" strokeWidth={1.6} />
-              <span>Web CV &amp; ATS PDF</span>
+              <span>Curriculum Vitae</span>
             </Link>
           </div>
         </div>

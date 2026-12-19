@@ -8,7 +8,8 @@ export interface CvDocument {
   title: string;
   subtitle: string;
   pages: string;
-  atsScore: string;
+  badge: string;
+  featured?: boolean;
   href: string;
   filename: string;
 }
@@ -18,22 +19,23 @@ export const cvSummary =
 
 export const cvDocuments: CvDocument[] = [
   {
-    id: "ats-1page",
-    title: "ATS Resume (1-Page Primary)",
+    id: "concise-1page",
+    title: "Concise Resume",
     subtitle:
-      "Dense single-column A4 resume with 11 Google XYZ achievement bullets across 4 roles, open-source tooling, and core stack — tuned for rapid ATS screening.",
-    pages: "1 page · A4",
-    atsScore: "91/100 (Grade A · 100% KW)",
+      "Focused single-column layout covering core production roles, multi-brand white-label scale, and primary mobile & tooling stack.",
+    pages: "1 Page · A4 PDF",
+    badge: "Quick Screening",
     href: "/Moh_Dwi_Afandi_CV_ATS.pdf",
     filename: "Moh_Dwi_Afandi_CV_ATS.pdf",
   },
   {
-    id: "ats-extended",
-    title: "Extended CV (2-Page Full)",
+    id: "extended-2page",
+    title: "Extended Technical CV",
     subtitle:
-      "Full 17-bullet Google XYZ work history across 4 roles, 6 open-source engineering suites, and Professional Development credentials.",
-    pages: "2 pages · A4",
-    atsScore: "91/100 (Grade A · 100% KW)",
+      "Complete role breakdown across commercial and enterprise deliveries, six open-source developer tools, and Jetpack Compose coursework.",
+    pages: "2 Pages · A4 PDF",
+    badge: "Full Detail",
+    featured: true,
     href: "/Moh_Dwi_Afandi_CV_Extended.pdf",
     filename: "Moh_Dwi_Afandi_CV_Extended.pdf",
   },
