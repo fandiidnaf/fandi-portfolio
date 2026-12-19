@@ -146,11 +146,11 @@ export const ossProjects: OssProject[] = [
       "Handwriting and drawing math-solving Flutter application powered by Google ML Kit Digital Ink recognition.",
     highlights: [
       "Real-time digital ink stroke capture and expression evaluation.",
-      "Web showcase routed under fandiidnaf.dev/smart_sketch/.",
+      "Hosted app privacy & info page routed under fandiidnaf.dev/smart_sketch/.",
     ],
     stack: ["Flutter", "Dart", "ML Kit Digital Ink"],
     primaryUrl: "https://fandiidnaf.dev/smart_sketch/",
-    primaryLabel: "Open Showcase",
+    primaryLabel: "Privacy Policy Page",
     githubUrl: "https://github.com/fandiidnaf/smart_sketch",
     hostedOnDomain: true,
   },
