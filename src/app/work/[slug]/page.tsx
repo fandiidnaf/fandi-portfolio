@@ -10,6 +10,7 @@ import {
 } from "@/data/brands";
 import { StatusPill } from "@/components/StatusPill";
 import { StoreLinks } from "@/components/StoreLinks";
+import { PageStage } from "@/components/PageStage";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -49,44 +50,45 @@ export default async function ProjectDetailPage({
   }
 
   return (
-    <div className="motion-enter">
-      <section className="blueprint-grid border-b border-hairline">
-        <div className="mx-auto max-w-4xl px-6 py-14 md:py-18">
+    <PageStage
+      headerWidthClass="max-w-4xl"
+      segments={[{ text: project.title }]}
+      headlineClassName="text-3xl leading-[1.1] font-semibold tracking-tight text-ink sm:text-5xl"
+      headerTop={
+        <div className="space-y-4">
           <Link
             href="/work"
-            className="mb-8 inline-flex items-center gap-2 text-xs font-medium text-muted transition-colors hover:text-accent"
+            className="inline-flex items-center gap-2 text-xs font-medium text-muted transition-colors hover:text-accent"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to all work</span>
           </Link>
 
-          <div className="space-y-6">
-            <div className="flex flex-wrap items-center gap-3">
-              <StatusPill status={project.status} label={project.statusLabel} />
-              <span className="font-mono text-xs text-muted">
-                {project.organization}
-              </span>
-              <span className="font-mono text-xs text-muted">
-                · {project.period}
-              </span>
-            </div>
-
-            <h1 className="text-3xl font-semibold tracking-tight text-ink sm:text-5xl">
-              {project.title}
-            </h1>
-            <p className="max-w-[65ch] text-lg leading-relaxed text-muted">
-              {project.tagline}
-            </p>
-
-            <StoreLinks
-              playStore={project.links.playStore}
-              appStore={project.links.appStore}
-              website={project.links.website}
-            />
+          <div className="flex flex-wrap items-center gap-3">
+            <StatusPill status={project.status} label={project.statusLabel} />
+            <span className="font-mono text-xs text-muted">
+              {project.organization}
+            </span>
+            <span className="font-mono text-xs text-muted">
+              · {project.period}
+            </span>
           </div>
         </div>
-      </section>
+      }
+      headerBelowHeadline={
+        <div className="space-y-6">
+          <p className="max-w-[65ch] text-lg leading-relaxed text-muted">
+            {project.tagline}
+          </p>
 
+          <StoreLinks
+            playStore={project.links.playStore}
+            appStore={project.links.appStore}
+            website={project.links.website}
+          />
+        </div>
+      }
+    >
       <section className="border-b border-hairline bg-surface">
         <div className="mx-auto max-w-4xl px-6 py-12">
           {project.imageKind === "screenshot" ? (
@@ -239,6 +241,6 @@ export default async function ProjectDetailPage({
           </div>
         </div>
       </section>
-    </div>
+    </PageStage>
   );
 }

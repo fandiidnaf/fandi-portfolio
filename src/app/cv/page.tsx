@@ -5,6 +5,7 @@ import { credentials, education, experiences } from "@/data/experience";
 import { cvDocuments, cvSummary, skillGroups } from "@/data/cv";
 import { ossProjects } from "@/data/oss";
 import { PrintButton } from "@/components/PrintButton";
+import { PageStage } from "@/components/PageStage";
 
 export const metadata: Metadata = {
   title: "Curriculum Vitae",
@@ -16,24 +17,23 @@ export default function CvPage() {
   const highlightedOss = ossProjects.slice(0, 4);
 
   return (
-    <div className="motion-enter">
-      <section className="no-print blueprint-grid border-b border-hairline">
-        <div className="mx-auto max-w-4xl px-6 py-12">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="space-y-3">
-              <h1 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-                Curriculum Vitae
-              </h1>
-              <p className="max-w-xl text-sm leading-relaxed text-muted">
-                Synchronized directly with verified career records. Download
-                either the single-page ATS resume or the extended two-page CV
-                below.
-              </p>
-            </div>
+    <PageStage
+      headerClassName="no-print"
+      headerWidthClass="max-w-4xl"
+      segments={[{ text: "Curriculum " }, { text: "Vitae", accent: true }]}
+      headlineClassName="text-3xl leading-[1.1] font-semibold tracking-tight text-ink sm:text-4xl"
+      headerBelowHeadline={
+        <div className="space-y-8">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <p className="max-w-xl text-sm leading-relaxed text-muted">
+              Synchronized directly with verified career records. Download
+              either the single-page ATS resume or the extended two-page CV
+              below.
+            </p>
             <PrintButton />
           </div>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2">
             {cvDocuments.map((doc) => (
               <div
                 key={doc.id}
@@ -69,8 +69,8 @@ export default function CvPage() {
             ))}
           </div>
         </div>
-      </section>
-
+      }
+    >
       {/* Printable Web Resume Sheet */}
       <section className="bg-canvas py-12">
         <div className="mx-auto max-w-4xl px-6">
@@ -90,10 +90,7 @@ export default function CvPage() {
                   {profile.email}
                 </a>
                 <span>{profile.location}</span>
-                <a
-                  href="https://fandiidnaf.dev"
-                  className="hover:text-accent"
-                >
+                <a href="https://fandiidnaf.dev" className="hover:text-accent">
                   fandiidnaf.dev
                 </a>
                 <a
@@ -255,6 +252,6 @@ export default function CvPage() {
           </article>
         </div>
       </section>
-    </div>
+    </PageStage>
   );
 }

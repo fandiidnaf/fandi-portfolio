@@ -7,123 +7,105 @@ import { experiences } from "@/data/experience";
 import { ossProjects } from "@/data/oss";
 import { StatusPill } from "@/components/StatusPill";
 import { StoreLinks } from "@/components/StoreLinks";
+import { PageStage } from "@/components/PageStage";
 import {
-  HeroReveal,
   MotionList,
   MotionListItem,
   ScrollReveal,
 } from "@/components/MotionPrimitives";
-import { TypewriterHeadline } from "@/components/TypewriterHeadline";
 
 export default function HomePage() {
   const featuredProjects = projects.filter((p) => p.featured);
   const featuredOss = ossProjects.slice(0, 4);
 
   return (
-    <div>
-      {/* First Viewport: Editorial Drafting Frame */}
-      <section className="blueprint-grid border-b border-hairline">
-        <div className="mx-auto max-w-6xl px-6 py-16 md:py-24">
-          <div className="grid items-start gap-12 lg:grid-cols-12">
-            <div className="space-y-8 lg:col-span-7">
-              <HeroReveal delay={0.02}>
-                <div className="inline-flex items-center gap-2 border border-live/30 bg-live-bg px-3 py-1 font-mono text-xs text-live">
-                  <span
-                    className="h-2 w-2 rounded-full bg-live animate-pulse"
-                    aria-hidden="true"
-                  />
-                  <span>{profile.availability.status}</span>
-                </div>
-              </HeroReveal>
-
-              <div className="space-y-5">
-                <TypewriterHeadline />
-                <HeroReveal delay={1.05} fromOpacity={0}>
-                  <p className="max-w-[65ch] text-base leading-relaxed text-muted sm:text-lg">
-                    Hi, I&apos;m {profile.name} — a {profile.role} shipping
-                    multi-brand white-label Flutter platforms across 60 partner
-                    Google Play and App Store distributions, native Android/iOS
-                    integrations, and JetBrains Marketplace IDE plugins.
-                  </p>
-                </HeroReveal>
-              </div>
-
-              <HeroReveal delay={1.25} fromOpacity={0}>
-                <div className="flex flex-wrap items-center gap-3">
-                  <Link
-                    href="/work"
-                    className="inline-flex h-11 items-center gap-2 bg-accent px-5 text-sm font-medium text-white transition-all duration-150 hover:bg-accent-ink active:scale-[0.98]"
-                  >
-                    <span>Explore Shipped Work</span>
-                    <ArrowRight className="h-4 w-4" strokeWidth={1.7} />
-                  </Link>
-                  <Link
-                    href="/oss"
-                    className="inline-flex h-11 items-center gap-2 border border-hairline bg-surface px-5 text-sm font-medium text-ink transition-all duration-150 hover:border-ink active:scale-[0.98]"
-                  >
-                    <span>Open Source &amp; Tooling</span>
-                  </Link>
-                  <Link
-                    href="/cv"
-                    className="inline-flex h-11 items-center gap-2 px-3 text-sm font-medium text-muted underline decoration-hairline underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
-                  >
-                    <FileText className="h-4 w-4" strokeWidth={1.6} />
-                    <span>Web CV &amp; ATS PDF</span>
-                  </Link>
-                </div>
-              </HeroReveal>
-            </div>
-
-            <HeroReveal
-              delay={0.14}
-              className="border border-hairline bg-surface lg:col-span-5"
+    <PageStage
+      segments={[
+        { text: "Mobile systems & " },
+        { text: "developer tooling", accent: true },
+        { text: " built for production." },
+      ]}
+      headerTop={
+        <div className="inline-flex items-center gap-2 border border-live/30 bg-live-bg px-3 py-1 font-mono text-xs text-live">
+          <span
+            className="h-2 w-2 rounded-full bg-live animate-pulse"
+            aria-hidden="true"
+          />
+          <span>{profile.availability.status}</span>
+        </div>
+      }
+      headerBelowHeadline={
+        <div className="space-y-6">
+          <p className="max-w-[65ch] text-base leading-relaxed text-muted sm:text-lg">
+            Hi, I&apos;m {profile.name} — a {profile.role} shipping multi-brand
+            white-label Flutter platforms across 60 partner Google Play and App
+            Store distributions, native Android/iOS integrations, and JetBrains
+            Marketplace IDE plugins.
+          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/work"
+              className="inline-flex h-11 items-center gap-2 bg-accent px-5 text-sm font-medium text-white transition-all duration-150 hover:bg-accent-ink active:scale-[0.98]"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-hairline bg-subtle">
-                <Image
-                  src={profile.portrait}
-                  alt={profile.name}
-                  fill
-                  priority
-                  className="object-cover object-top"
-                  sizes="(max-width: 1024px) 100vw, 420px"
-                />
-              </div>
-
-              <div className="divide-y divide-hairline">
-                <div className="flex items-center justify-between px-4 py-3 text-xs">
-                  <span className="font-medium text-ink">Current Role</span>
-                  <span className="font-mono text-muted">
-                    SIESTA · July 2026–Present
-                  </span>
-                </div>
-                <div className="flex items-center justify-between px-4 py-3 text-xs">
-                  <span className="font-medium text-ink">
-                    White-Label Scale
-                  </span>
-                  <span className="font-mono tabular-data text-accent">
-                    60 Partner Store Apps
-                  </span>
-                </div>
-                <div className="flex items-center justify-between px-4 py-3 text-xs">
-                  <span className="font-medium text-ink">
-                    Native &amp; KMP Stack
-                  </span>
-                  <span className="font-mono text-muted">
-                    Kotlin · Compose · Swift
-                  </span>
-                </div>
-                <div className="flex items-center justify-between px-4 py-3 text-xs">
-                  <span className="font-medium text-ink">Location</span>
-                  <span className="font-mono text-muted">
-                    Kediri, ID · UTC+7
-                  </span>
-                </div>
-              </div>
-            </HeroReveal>
+              <span>Explore Shipped Work</span>
+              <ArrowRight className="h-4 w-4" strokeWidth={1.7} />
+            </Link>
+            <Link
+              href="/oss"
+              className="inline-flex h-11 items-center gap-2 border border-hairline bg-surface px-5 text-sm font-medium text-ink transition-all duration-150 hover:border-ink active:scale-[0.98]"
+            >
+              <span>Open Source &amp; Tooling</span>
+            </Link>
+            <Link
+              href="/cv"
+              className="inline-flex h-11 items-center gap-2 px-3 text-sm font-medium text-muted underline decoration-hairline underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+            >
+              <FileText className="h-4 w-4" strokeWidth={1.6} />
+              <span>Web CV &amp; ATS PDF</span>
+            </Link>
           </div>
         </div>
-      </section>
+      }
+      headerAside={
+        <div className="border border-hairline bg-surface">
+          <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-hairline bg-subtle">
+            <Image
+              src={profile.portrait}
+              alt={profile.name}
+              fill
+              priority
+              className="object-cover object-top"
+              sizes="(max-width: 1024px) 100vw, 420px"
+            />
+          </div>
 
+          <div className="divide-y divide-hairline">
+            <div className="flex items-center justify-between px-4 py-3 text-xs">
+              <span className="font-medium text-ink">Current Role</span>
+              <span className="font-mono text-muted">
+                SIESTA · July 2026–Present
+              </span>
+            </div>
+            <div className="flex items-center justify-between px-4 py-3 text-xs">
+              <span className="font-medium text-ink">White-Label Scale</span>
+              <span className="font-mono tabular-data text-accent">
+                60 Partner Store Apps
+              </span>
+            </div>
+            <div className="flex items-center justify-between px-4 py-3 text-xs">
+              <span className="font-medium text-ink">Native &amp; KMP Stack</span>
+              <span className="font-mono text-muted">
+                Kotlin · Compose · Swift
+              </span>
+            </div>
+            <div className="flex items-center justify-between px-4 py-3 text-xs">
+              <span className="font-medium text-ink">Location</span>
+              <span className="font-mono text-muted">Kediri, ID · UTC+7</span>
+            </div>
+          </div>
+        </div>
+      }
+    >
       {/* Flagship Applications & Architecture */}
       <section className="border-b border-hairline bg-surface">
         <div className="mx-auto max-w-6xl px-6 py-20">
@@ -381,6 +363,6 @@ export default function HomePage() {
           </ScrollReveal>
         </div>
       </section>
-    </div>
+    </PageStage>
   );
 }

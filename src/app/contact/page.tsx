@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { profile } from "@/data/profile";
 import { ContactForm } from "@/components/ContactForm";
+import { PageStage } from "@/components/PageStage";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -11,25 +12,20 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="motion-enter">
-      <section className="blueprint-grid border-b border-hairline">
-        <div className="mx-auto max-w-6xl px-6 py-14 md:py-18">
-          <div className="max-w-2xl space-y-4">
-            <h1 className="text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
-              Let&apos;s talk{" "}
-              <span className="font-serif font-normal italic text-accent">
-                engineering
-              </span>
-              .
-            </h1>
-            <p className="text-base leading-relaxed text-muted">
-              Open to remote global Mobile / Flutter Engineer roles, Indonesian
-              product engineering teams, and developer tooling collaborations.
-            </p>
-          </div>
-        </div>
-      </section>
-
+    <PageStage
+      segments={[
+        { text: "Let's talk " },
+        { text: "engineering", accent: true },
+        { text: "." },
+      ]}
+      headlineClassName="text-4xl leading-[1.08] font-semibold tracking-tight text-ink sm:text-5xl"
+      headerBelowHeadline={
+        <p className="text-base leading-relaxed text-muted">
+          Open to remote global Mobile / Flutter Engineer roles, Indonesian
+          product engineering teams, and developer tooling collaborations.
+        </p>
+      }
+    >
       <section className="bg-canvas py-16">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid gap-10 lg:grid-cols-12">
@@ -41,7 +37,7 @@ export default function ContactPage() {
             </div>
 
             <div className="space-y-6 lg:col-span-5">
-              <div className="border border-hairline bg-surface p-6 space-y-5">
+              <div className="space-y-5 border border-hairline bg-surface p-6">
                 <h2 className="text-xl font-semibold text-ink">
                   Direct Channels
                 </h2>
@@ -104,7 +100,7 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="border border-live/30 bg-live-bg p-6 space-y-2">
+              <div className="space-y-2 border border-live/30 bg-live-bg p-6">
                 <div className="flex items-center gap-2 font-mono text-xs font-medium text-live">
                   <span className="h-2 w-2 rounded-full bg-live" />
                   <span>{profile.availability.status}</span>
@@ -117,6 +113,6 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-    </div>
+    </PageStage>
   );
 }

@@ -4,8 +4,8 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Award, GraduationCap } from "lucide-react";
 import { profile } from "@/data/profile";
 import { credentials, education, experiences } from "@/data/experience";
+import { PageStage } from "@/components/PageStage";
 import {
-  HeroReveal,
   MotionList,
   MotionListItem,
   ScrollReveal,
@@ -19,63 +19,56 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div>
-      <section className="blueprint-grid border-b border-hairline">
-        <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
-          <div className="grid items-start gap-12 lg:grid-cols-12">
-            <HeroReveal className="space-y-6 lg:col-span-8">
-              <h1 className="text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
-                Building{" "}
-                <span className="font-serif font-normal italic text-accent">
-                  reliable mobile platforms
-                </span>{" "}
-                and the tools around them.
-              </h1>
-              <div className="max-w-[68ch] space-y-4 text-base leading-relaxed text-muted">
-                {profile.bio.map((paragraph, idx) => (
-                  <p key={idx}>{paragraph}</p>
-                ))}
-              </div>
-              <div className="flex flex-wrap gap-3 pt-2">
-                <Link
-                  href="/cv"
-                  className="inline-flex h-10 items-center gap-2 bg-accent px-5 text-sm font-medium text-white transition-all duration-150 hover:bg-accent-ink active:scale-[0.98]"
-                >
-                  <span>View Web CV</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/work"
-                  className="inline-flex h-10 items-center gap-2 border border-hairline bg-surface px-5 text-sm font-medium text-ink transition-all duration-150 hover:border-ink active:scale-[0.98]"
-                >
-                  <span>Inspect Case Studies</span>
-                </Link>
-              </div>
-            </HeroReveal>
-
-            <HeroReveal
-              delay={0.12}
-              className="border border-hairline bg-surface p-3 lg:col-span-4"
+    <PageStage
+      segments={[
+        { text: "Building " },
+        { text: "reliable mobile platforms", accent: true },
+        { text: " and the tools around them." },
+      ]}
+      headlineClassName="text-4xl leading-[1.08] font-semibold tracking-tight text-ink sm:text-5xl"
+      headerBelowHeadline={
+        <div className="space-y-5">
+          <div className="max-w-[68ch] space-y-4 text-base leading-relaxed text-muted">
+            {profile.bio.map((paragraph, idx) => (
+              <p key={idx}>{paragraph}</p>
+            ))}
+          </div>
+          <div className="flex flex-wrap gap-3 pt-1">
+            <Link
+              href="/cv"
+              className="inline-flex h-10 items-center gap-2 bg-accent px-5 text-sm font-medium text-white transition-all duration-150 hover:bg-accent-ink active:scale-[0.98]"
             >
-              <div className="relative aspect-[4/5] w-full overflow-hidden border border-hairline bg-subtle">
-                <Image
-                  src={profile.portrait}
-                  alt={profile.name}
-                  fill
-                  className="object-cover object-top"
-                  sizes="(max-width: 1024px) 100vw, 360px"
-                />
-              </div>
-              <div className="mt-3 space-y-1 px-1 text-xs text-muted">
-                <div className="font-medium text-ink">{profile.name}</div>
-                <div className="font-mono">{profile.location}</div>
-                <div className="font-mono">{profile.timezone}</div>
-              </div>
-            </HeroReveal>
+              <span>View Web CV</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/work"
+              className="inline-flex h-10 items-center gap-2 border border-hairline bg-surface px-5 text-sm font-medium text-ink transition-all duration-150 hover:border-ink active:scale-[0.98]"
+            >
+              <span>Inspect Case Studies</span>
+            </Link>
           </div>
         </div>
-      </section>
-
+      }
+      headerAside={
+        <div className="border border-hairline bg-surface p-3">
+          <div className="relative aspect-[4/5] w-full overflow-hidden border border-hairline bg-subtle">
+            <Image
+              src={profile.portrait}
+              alt={profile.name}
+              fill
+              className="object-cover object-top"
+              sizes="(max-width: 1024px) 100vw, 360px"
+            />
+          </div>
+          <div className="mt-3 space-y-1 px-1 text-xs text-muted">
+            <div className="font-medium text-ink">{profile.name}</div>
+            <div className="font-mono">{profile.location}</div>
+            <div className="font-mono">{profile.timezone}</div>
+          </div>
+        </div>
+      }
+    >
       {/* Engineering Principles */}
       <section className="border-b border-hairline bg-surface">
         <div className="mx-auto max-w-6xl px-6 py-16">
@@ -88,7 +81,7 @@ export default function AboutPage() {
             {profile.principles.map((principle) => (
               <MotionListItem
                 key={principle.title}
-                className="bg-surface p-6 space-y-2"
+                className="space-y-2 bg-surface p-6"
               >
                 <h3 className="text-base font-semibold text-ink">
                   {principle.title}
@@ -163,9 +156,12 @@ export default function AboutPage() {
       <section className="bg-surface">
         <div className="mx-auto max-w-6xl px-6 py-16">
           <ScrollReveal className="grid gap-8 md:grid-cols-2">
-            <div className="border border-hairline bg-canvas p-6 space-y-4">
+            <div className="space-y-4 border border-hairline bg-canvas p-6">
               <div className="flex items-center gap-2 text-ink">
-                <GraduationCap className="h-5 w-5 text-accent" strokeWidth={1.6} />
+                <GraduationCap
+                  className="h-5 w-5 text-accent"
+                  strokeWidth={1.6}
+                />
                 <h2 className="text-xl font-semibold">Education</h2>
               </div>
               <div className="space-y-1">
@@ -179,7 +175,7 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="border border-hairline bg-canvas p-6 space-y-4">
+            <div className="space-y-4 border border-hairline bg-canvas p-6">
               <div className="flex items-center gap-2 text-ink">
                 <Award className="h-5 w-5 text-accent" strokeWidth={1.6} />
                 <h2 className="text-xl font-semibold">
@@ -214,6 +210,6 @@ export default function AboutPage() {
           </ScrollReveal>
         </div>
       </section>
-    </div>
+    </PageStage>
   );
 }

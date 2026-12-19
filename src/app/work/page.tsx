@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { WorkCatalog } from "@/components/WorkCatalog";
+import { PageStage } from "@/components/PageStage";
 import {
   featuredPartnerBrands,
   partnerPlatformSummary,
@@ -15,26 +16,21 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
   return (
-    <div className="motion-enter">
-      <section className="blueprint-grid border-b border-hairline">
-        <div className="mx-auto max-w-6xl px-6 py-14 md:py-18">
-          <div className="max-w-3xl space-y-4">
-            <h1 className="text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
-              Shipped apps &amp;{" "}
-              <span className="font-serif font-normal italic text-accent">
-                engineering case studies
-              </span>
-              .
-            </h1>
-            <p className="max-w-[65ch] text-base leading-relaxed text-muted">
-              From consumer fintech and multi-brand boarding-school platforms on
-              Google Play and Apple App Store to Clean Architecture enterprise
-              systems and active POS migrations.
-            </p>
-          </div>
-        </div>
-      </section>
-
+    <PageStage
+      segments={[
+        { text: "Shipped apps & " },
+        { text: "engineering case studies", accent: true },
+        { text: "." },
+      ]}
+      headlineClassName="text-4xl leading-[1.08] font-semibold tracking-tight text-ink sm:text-5xl"
+      headerBelowHeadline={
+        <p className="max-w-[65ch] text-base leading-relaxed text-muted">
+          From consumer fintech and multi-brand boarding-school platforms on
+          Google Play and Apple App Store to Clean Architecture enterprise
+          systems and active POS migrations.
+        </p>
+      }
+    >
       <section className="border-b border-hairline bg-canvas">
         <div className="mx-auto max-w-6xl px-6 py-14">
           <WorkCatalog />
@@ -119,6 +115,6 @@ export default function WorkPage() {
           </div>
         </div>
       </section>
-    </div>
+    </PageStage>
   );
 }
