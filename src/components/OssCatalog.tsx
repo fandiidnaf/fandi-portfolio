@@ -2,8 +2,10 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { ArrowUpRight, Globe } from "lucide-react";
+import { motion } from "motion/react";
+import { ArrowUpRight } from "lucide-react";
 import { ossProjects, type OssCategory } from "@/data/oss";
+import { EASE_ARCHITECTURAL } from "@/components/MotionPrimitives";
 
 type FilterValue = "all" | OssCategory;
 
@@ -44,15 +46,22 @@ export function OssCatalog() {
               aria-selected={active}
               type="button"
               onClick={() => setActiveFilter(filter.value)}
-              className={`inline-flex items-center gap-2 border px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer ${
+              className={`relative inline-flex items-center gap-2 border px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer ${
                 active
-                  ? "border-ink bg-ink text-canvas"
+                  ? "border-ink text-canvas"
                   : "border-hairline bg-surface text-muted hover:border-ink hover:text-ink"
               }`}
             >
-              <span>{filter.label}</span>
+              {active && (
+                <motion.span
+                  layoutId="oss-filter-pill"
+                  transition={{ duration: 0.24, ease: EASE_ARCHITECTURAL }}
+                  className="absolute inset-0 bg-ink"
+                />
+              )}
+              <span className="relative z-10">{filter.label}</span>
               <span
-                className={`font-mono tabular-data ${
+                className={`relative z-10 font-mono tabular-data ${
                   active ? "text-canvas/80" : "text-muted"
                 }`}
               >
@@ -64,22 +73,21 @@ export function OssCatalog() {
       </div>
 
       <div className="divide-y divide-hairline border border-hairline bg-surface">
-        {filtered.map((item) => (
-          <article
+        {filtered.map((item, idx) => (
+          <motion.article
             key={item.slug}
-            className="grid gap-6 p-6 transition-colors hover:bg-canvas/50 lg:grid-cols-12"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.35,
+              delay: Math.min(idx * 0.04, 0.2),
+              ease: EASE_ARCHITECTURAL,
+            }}
+            className="card-frame grid gap-6 p-6 transition-colors hover:bg-canvas/50 lg:grid-cols-12"
           >
             <div className="space-y-3 lg:col-span-7">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="font-mono text-xs text-accent">
-                  {item.categoryLabel}
-                </span>
-                {item.hostedOnDomain && (
-                  <span className="inline-flex items-center gap-1 border border-accent/30 bg-accent-tint px-2 py-0.5 font-mono text-xs text-accent-ink">
-                    <Globe className="h-3 w-3" />
-                    <span>Hosted on fandiidnaf.dev</span>
-                  </span>
-                )}
+              <div className="font-mono text-xs text-accent">
+                {item.categoryLabel}
               </div>
 
               <h2 className="text-xl font-semibold tracking-tight text-ink">
@@ -90,8 +98,8 @@ export function OssCatalog() {
               </p>
 
               <ul className="list-disc space-y-1.5 pl-5 text-sm text-muted">
-                {item.highlights.map((bullet, idx) => (
-                  <li key={idx}>{bullet}</li>
+                {item.highlights.map((bullet, bulletIdx) => (
+                  <li key={bulletIdx}>{bullet}</li>
                 ))}
               </ul>
 
@@ -114,7 +122,7 @@ export function OssCatalog() {
                     src={item.image}
                     alt={item.name}
                     fill
-                    className="object-cover"
+                    className="card-media object-cover"
                     sizes="(max-width: 1024px) 100vw, 420px"
                   />
                 </div>
@@ -125,7 +133,7 @@ export function OssCatalog() {
                   href={item.primaryUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-9 items-center gap-1.5 bg-accent px-4 text-xs font-medium text-white transition-colors hover:bg-accent-ink"
+                  className="inline-flex h-9 items-center gap-1.5 bg-accent px-4 text-xs font-medium text-white transition-all duration-150 hover:bg-accent-ink active:scale-[0.98]"
                 >
                   <span>{item.primaryLabel}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -141,7 +149,7 @@ export function OssCatalog() {
                 </a>
               </div>
             </div>
-          </article>
+          </motion.article>
         ))}
       </div>
     </div>

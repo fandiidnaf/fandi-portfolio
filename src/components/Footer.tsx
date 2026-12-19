@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { profile } from "@/data/profile";
@@ -10,32 +11,28 @@ const footerRoutes = [
   { href: "/contact", label: "Contact" },
 ];
 
-const domainTools = [
-  {
-    href: "https://fandiidnaf.dev/fastlane-handbook/",
-    label: "fandiidnaf.dev/fastlane-handbook",
-  },
-  {
-    href: "https://fandiidnaf.dev/appcast-generator/",
-    label: "fandiidnaf.dev/appcast-generator",
-  },
-  {
-    href: "https://fandiidnaf.dev/smart_sketch/",
-    label: "fandiidnaf.dev/smart_sketch",
-  },
-];
-
 export function Footer() {
   return (
     <footer className="no-print border-t border-hairline bg-surface">
       <div className="mx-auto max-w-6xl px-6 py-14">
         <div className="grid gap-10 md:grid-cols-12">
-          <div className="space-y-3 md:col-span-4">
-            <div className="flex items-center gap-2.5 text-base font-semibold tracking-tight text-ink">
-              <span className="inline-block h-2.5 w-2.5 bg-accent" aria-hidden="true" />
+          <div className="space-y-3 md:col-span-6">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2.5 text-base font-semibold tracking-tight text-ink transition-colors hover:text-accent"
+            >
+              <span className="relative h-6 w-6 shrink-0 overflow-hidden border border-hairline bg-ink">
+                <Image
+                  src="/icon-web.png"
+                  alt="Moh. Dwi Afandi monogram"
+                  fill
+                  className="object-cover"
+                  sizes="24px"
+                />
+              </span>
               <span>{profile.name}</span>
-            </div>
-            <p className="max-w-sm text-sm leading-relaxed text-muted">
+            </Link>
+            <p className="max-w-md text-sm leading-relaxed text-muted">
               {profile.role} — shipping multi-brand Flutter platforms, native Android/iOS integrations, and open-source developer tooling from {profile.location}.
             </p>
             <p className="font-mono text-xs text-muted">
@@ -48,9 +45,9 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="space-y-3 md:col-span-2">
+          <div className="space-y-3 md:col-span-3">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-ink">
-              Pages
+              Navigation
             </h2>
             <ul className="space-y-2 text-sm">
               {footerRoutes.map((route) => (
@@ -66,30 +63,9 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="space-y-3 md:col-span-4">
+          <div className="space-y-3 md:col-span-3">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-ink">
-              Hosted Under Domain
-            </h2>
-            <ul className="space-y-2 font-mono text-xs">
-              {domainTools.map((tool) => (
-                <li key={tool.href}>
-                  <a
-                    href={tool.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 whitespace-nowrap text-muted transition-colors hover:text-accent"
-                  >
-                    <span>{tool.label}</span>
-                    <ArrowUpRight className="h-3 w-3 shrink-0" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="space-y-3 md:col-span-2">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-ink">
-              Profiles
+              Connect
             </h2>
             <ul className="space-y-2 text-sm">
               {profile.socials.map((social) => (

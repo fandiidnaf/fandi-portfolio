@@ -25,9 +25,6 @@ export default function OssPage() {
               <p className="max-w-[65ch] text-base leading-relaxed text-muted">
                 IDE plugins for Android Studio and IntelliJ IDEA, mobile release
                 automation handbooks, Chrome extensions, and Flutter utilities.
-                Public web tools previously hosted on GitHub Pages are routed
-                directly under{" "}
-                <span className="font-mono text-ink">fandiidnaf.dev</span>.
               </p>
             </div>
 
