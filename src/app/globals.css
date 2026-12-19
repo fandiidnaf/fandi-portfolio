@@ -104,12 +104,38 @@ body {
   animation: page-settle 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Hover lift happens on inner surface while outer card frame remains still */
+.card-frame .card-surface {
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-frame:hover .card-surface {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--ink-primary) 35%, transparent);
+  box-shadow: 0 8px 24px -12px color-mix(in srgb, var(--ink-primary) 16%, transparent);
+}
+
+.card-frame .card-media {
+  transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-frame:hover .card-media {
+  transform: scale(1.03);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .motion-enter {
     animation: none;
+  }
+  .card-frame:hover .card-surface,
+  .card-frame:hover .card-media {
+    transform: none;
   }
 }
 

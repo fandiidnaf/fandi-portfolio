@@ -4,6 +4,12 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Award, GraduationCap } from "lucide-react";
 import { profile } from "@/data/profile";
 import { credentials, education, experiences } from "@/data/experience";
+import {
+  HeroReveal,
+  MotionList,
+  MotionListItem,
+  ScrollReveal,
+} from "@/components/MotionPrimitives";
 
 export const metadata: Metadata = {
   title: "About",
@@ -13,11 +19,11 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="motion-enter">
+    <div>
       <section className="blueprint-grid border-b border-hairline">
         <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
           <div className="grid items-start gap-12 lg:grid-cols-12">
-            <div className="space-y-6 lg:col-span-8">
+            <HeroReveal className="space-y-6 lg:col-span-8">
               <h1 className="text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
                 Building{" "}
                 <span className="font-serif font-normal italic text-accent">
@@ -33,21 +39,24 @@ export default function AboutPage() {
               <div className="flex flex-wrap gap-3 pt-2">
                 <Link
                   href="/cv"
-                  className="inline-flex h-10 items-center gap-2 bg-accent px-5 text-sm font-medium text-white transition-colors hover:bg-accent-ink"
+                  className="inline-flex h-10 items-center gap-2 bg-accent px-5 text-sm font-medium text-white transition-all duration-150 hover:bg-accent-ink active:scale-[0.98]"
                 >
                   <span>View Web CV</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/work"
-                  className="inline-flex h-10 items-center gap-2 border border-hairline bg-surface px-5 text-sm font-medium text-ink transition-colors hover:border-ink"
+                  className="inline-flex h-10 items-center gap-2 border border-hairline bg-surface px-5 text-sm font-medium text-ink transition-all duration-150 hover:border-ink active:scale-[0.98]"
                 >
                   <span>Inspect Case Studies</span>
                 </Link>
               </div>
-            </div>
+            </HeroReveal>
 
-            <div className="border border-hairline bg-surface p-3 lg:col-span-4">
+            <HeroReveal
+              delay={0.12}
+              className="border border-hairline bg-surface p-3 lg:col-span-4"
+            >
               <div className="relative aspect-[4/5] w-full overflow-hidden border border-hairline bg-subtle">
                 <Image
                   src={profile.portrait}
@@ -62,7 +71,7 @@ export default function AboutPage() {
                 <div className="font-mono">{profile.location}</div>
                 <div className="font-mono">{profile.timezone}</div>
               </div>
-            </div>
+            </HeroReveal>
           </div>
         </div>
       </section>
@@ -70,84 +79,90 @@ export default function AboutPage() {
       {/* Engineering Principles */}
       <section className="border-b border-hairline bg-surface">
         <div className="mx-auto max-w-6xl px-6 py-16">
-          <h2 className="mb-8 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-            How I approach engineering
-          </h2>
-          <div className="grid gap-px border border-hairline bg-hairline md:grid-cols-2">
+          <ScrollReveal>
+            <h2 className="mb-8 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+              How I approach engineering
+            </h2>
+          </ScrollReveal>
+          <MotionList className="grid gap-px border border-hairline bg-hairline md:grid-cols-2">
             {profile.principles.map((principle) => (
-              <div key={principle.title} className="bg-surface p-6 space-y-2">
+              <MotionListItem
+                key={principle.title}
+                className="bg-surface p-6 space-y-2"
+              >
                 <h3 className="text-base font-semibold text-ink">
                   {principle.title}
                 </h3>
                 <p className="text-sm leading-relaxed text-muted">
                   {principle.detail}
                 </p>
-              </div>
+              </MotionListItem>
             ))}
-          </div>
+          </MotionList>
         </div>
       </section>
 
       {/* Full Experience Timeline */}
       <section className="border-b border-hairline bg-canvas">
         <div className="mx-auto max-w-6xl px-6 py-16">
-          <h2 className="mb-8 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-            Work experience
-          </h2>
-          <div className="space-y-6">
+          <ScrollReveal>
+            <h2 className="mb-8 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+              Work experience
+            </h2>
+          </ScrollReveal>
+          <MotionList className="space-y-6">
             {experiences.map((exp) => (
-              <article
-                key={exp.id}
-                className="border border-hairline bg-surface p-6 md:p-8"
-              >
-                <div className="flex flex-col justify-between gap-2 border-b border-hairline pb-4 sm:flex-row sm:items-baseline">
-                  <div>
-                    <h3 className="text-xl font-semibold text-ink">
-                      {exp.role}
-                    </h3>
-                    <p className="text-sm font-medium text-accent">
-                      {exp.company} ·{" "}
-                      <span className="text-muted">{exp.location}</span>
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    {exp.current && (
-                      <span className="border border-live/30 bg-live-bg px-2 py-0.5 font-mono text-xs text-live">
-                        Current
+              <MotionListItem key={exp.id}>
+                <article className="border border-hairline bg-surface p-6 md:p-8">
+                  <div className="flex flex-col justify-between gap-2 border-b border-hairline pb-4 sm:flex-row sm:items-baseline">
+                    <div>
+                      <h3 className="text-xl font-semibold text-ink">
+                        {exp.role}
+                      </h3>
+                      <p className="text-sm font-medium text-accent">
+                        {exp.company} ·{" "}
+                        <span className="text-muted">{exp.location}</span>
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      {exp.current && (
+                        <span className="border border-live/30 bg-live-bg px-2 py-0.5 font-mono text-xs text-live">
+                          Current
+                        </span>
+                      )}
+                      <span className="font-mono text-xs tabular-data text-muted">
+                        {exp.period}
                       </span>
-                    )}
-                    <span className="font-mono text-xs tabular-data text-muted">
-                      {exp.period}
-                    </span>
+                    </div>
                   </div>
-                </div>
 
-                <ul className="mt-5 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
-                  {exp.highlights.map((bullet, idx) => (
-                    <li key={idx}>{bullet}</li>
-                  ))}
-                </ul>
+                  <ul className="mt-5 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
+                    {exp.highlights.map((bullet, idx) => (
+                      <li key={idx}>{bullet}</li>
+                    ))}
+                  </ul>
 
-                <div className="mt-5 flex flex-wrap gap-1.5">
-                  {exp.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="border border-hairline bg-canvas px-2.5 py-0.5 font-mono text-xs text-muted"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </article>
+                  <div className="mt-5 flex flex-wrap gap-1.5">
+                    {exp.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="border border-hairline bg-canvas px-2.5 py-0.5 font-mono text-xs text-muted"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              </MotionListItem>
             ))}
-          </div>
+          </MotionList>
         </div>
       </section>
 
       {/* Education & Continuous Learning */}
       <section className="bg-surface">
         <div className="mx-auto max-w-6xl px-6 py-16">
-          <div className="grid gap-8 md:grid-cols-2">
+          <ScrollReveal className="grid gap-8 md:grid-cols-2">
             <div className="border border-hairline bg-canvas p-6 space-y-4">
               <div className="flex items-center gap-2 text-ink">
                 <GraduationCap className="h-5 w-5 text-accent" strokeWidth={1.6} />
@@ -196,7 +211,7 @@ export default function AboutPage() {
                 </div>
               ))}
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
     </div>
