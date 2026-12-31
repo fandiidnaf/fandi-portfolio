@@ -31,6 +31,7 @@ export const ossProjects: OssProject[] = [
       "Visual Text | Split | Table editor with immediate auto-save, undo/redo, and CSV import/export.",
       "ICU MessageFormat checks for plural, select, selectordinal, and placeholder metadata.",
       "Direct Cmd+Click navigation between Dart localization calls and .arb entries.",
+      "JDK 25 build with Java 21 bytecode compatibility (IDE 2024.2+), SECURITY.md, and Dependabot CI.",
     ],
     stack: ["Kotlin", "IntelliJ Platform SDK", "ICU MessageFormat", "Flutter l10n"],
     image: "/oss/arb-studio-table.png",
@@ -90,13 +91,14 @@ export const ossProjects: OssProject[] = [
   },
   {
     slug: "browser-floating-tab",
-    name: "Browser Floating Tab",
+    name: "Browser Floating Tab (v1.2.0)",
     category: "cli-extension",
     categoryLabel: "Chrome MV3 Extension",
     summary:
-      "Zero-build Manifest V3 browser extension to float any web tab into an Always-on-Top multi-tab Document Picture-in-Picture overlay or standalone popup window and merge tabs back in one click.",
+      "Zero-build Manifest V3 browser extension (v1.2.0) to float any web tab into an Always-on-Top multi-tab Document Picture-in-Picture overlay or standalone popup window with Back/Forward history controls, toggle modes directly, and merge tabs back in one click.",
     highlights: [
-      "Supports Document Picture-in-Picture overlays with vertical tab rail and instant mode toggle.",
+      "Collapsible 32px popup top bar with Back/Forward/Reload controls, per-tab URL history stack, and swipe fallback.",
+      "Document Picture-in-Picture vertical icon rail, PiP ↔ Popup switching, and Dock All Tabs (Alt+Shift+M).",
       "Zero external build step with automated Node test and CI verification.",
     ],
     stack: ["JavaScript", "Chrome Manifest V3", "Document PiP API", "GitHub Actions"],
@@ -114,7 +116,7 @@ export const ossProjects: OssProject[] = [
       "Maintained custom fork of flutter/dart-intellij-third-party resolving missing Quick Documentation popups on named arguments and field-formal parameters under Dart SDK LSP completion.",
     highlights: [
       "Fixes Quick Documentation visibility across both legacy and LSP completion pipelines.",
-      "Tracked against upstream IntelliJ Platform 2025/2026 and Gradle 9.9.4-all.",
+      "Release v513.0.1-custom tracked against upstream (#883, #919) and Gradle 9.9.4-all.",
     ],
     stack: ["Java / Kotlin", "IntelliJ Platform", "Dart LSP", "Gradle"],
     primaryUrl: "https://github.com/fandiidnaf/dart-intellij-third-party",
