@@ -39,7 +39,7 @@ export const experiences: ExperienceEntry[] = [
       "Maintaining and scaling multi-brand white-label mobile platforms and leading core POS architecture migration across Android and iOS.",
     highlights: [
       "Architected and scaled PesantrenQu Mobile v2 (pesantrenqu-mobile-v2) at SIESTA, delivering a unified multi-brand white-label Flutter codebase serving guardians, administrators, teachers, and students across 60 partner Google Play Store and Apple App Store distributions.",
-      "Automated white-label brand asset generation, per-flavor bundleId/applicationId mapping, dynamic deep-link routing, and Android/iOS release pipelines using Fastlane and custom Dart CLI tooling, eliminating manual reskinning errors across partner rollouts.",
+      "Automated white-label onboarding and mobile CI/CD delivery across Android and iOS using GitHub Actions, modular Fastlane lanes (build, signing, deploy, promote), Fastlane Match code signing, multi-brand store metadata, entitlements/App Store Connect automation, and custom Dart CLI tooling—eliminating manual reskinning and release errors across partner rollouts.",
       "Leading the ground-up architecture migration of PesantrenQu e-POS v2 (pesantrenqu-mpos-mobile-v2) from legacy React Native to a 3-layer Clean Architecture Flutter foundation (domain, data, presentation, DI) backed by Material Design 3 theming, multi-language localization, GetIt, and GoRouter.",
       "Engineered resilient POS transaction workflows combining local caching, connectivity-aware sync, and native platform hardware bindings (jnigen/ffigen) alongside modular static lint guardrails and structured observability logging.",
       "Standardized multi-environment delivery flavors (dev, staging, prod) with automated unit, widget, and integration test suites to verify feature parity during ongoing merchant POS migration.",
@@ -50,6 +50,8 @@ export const experiences: ExperienceEntry[] = [
       "Clean Architecture",
       "Material 3",
       "Fastlane",
+      "Fastlane Match",
+      "GitHub Actions CI/CD",
       "Kotlin",
       "Swift",
       "jnigen / ffigen",

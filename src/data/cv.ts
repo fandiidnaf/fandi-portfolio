@@ -15,7 +15,7 @@ export interface CvDocument {
 }
 
 export const cvSummary =
-  "Mobile & Flutter Engineer and developer tooling author with 2+ years of hands-on production experience building cross-platform Android/iOS applications, Flutter Web ERPs, and native IDE/CLI developer tools. Proven track record scaling a multi-brand white-label Flutter platform across 60 partner Google Play Store and Apple App Store distributions, automating asset generation and Fastlane release pipelines, leading a Clean Architecture POS migration, and integrating native Kotlin, Swift, Jetpack Compose, and Kotlin Multiplatform (KMP) capabilities.";
+  "Mobile & Flutter Engineer and developer tooling author with 2+ years of hands-on production experience building cross-platform Android/iOS applications, mobile CI/CD release automation (Fastlane, Fastlane Match, GitHub Actions), Flutter Web ERPs, and native IDE/CLI developer tools. Proven track record scaling a multi-brand white-label Flutter platform across 60 partner Google Play Store and Apple App Store distributions, automating multi-brand signing, metadata, and track promotion pipelines, leading a Clean Architecture POS migration, and integrating native Kotlin, Swift, Jetpack Compose, and Kotlin Multiplatform (KMP) capabilities.";
 
 export const cvDocuments: CvDocument[] = [
   {
@@ -75,12 +75,13 @@ export const skillGroups: SkillGroup[] = [
   {
     category: "Native, Tooling & Automation",
     items: [
-      "Fastlane",
+      "Fastlane (Match, Lanes, Promotion)",
+      "GitHub Actions CI/CD",
+      "Play Console & App Store Connect Automation",
       "Android Gradle (Kotlin DSL)",
       "iOS SPM",
       "IntelliJ Platform SDK",
       "jnigen / ffigen",
-      "GitHub Actions CI/CD",
     ],
   },
   {

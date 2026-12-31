@@ -15,7 +15,7 @@ export const profile = {
   name: "Moh. Dwi Afandi",
   handle: "fandiidnaf",
   role: "Mobile & Flutter Engineer",
-  subtitle: "Multi-Brand Platforms & Developer Tooling",
+  subtitle: "Multi-Brand Platforms, Mobile CI/CD & Developer Tooling",
   location: "Kediri, East Java, Indonesia",
   timezone: "UTC+7 (WIB) — Remote Ready",
   email: "fandigit7@gmail.com",
@@ -26,8 +26,8 @@ export const profile = {
   },
   portrait: "/photo-profile.png",
   bio: [
-    "I'm a Mobile & Flutter Engineer with 2+ years of hands-on experience designing, automating, and shipping cross-platform mobile applications, Flutter Web ERPs, and developer productivity tools to production.",
-    "At PT Solusi Infotech Semesta Indonesia (SIESTA), I maintain a multi-brand white-label Flutter platform powering PesantrenQu and 60 partner app distributions across Google Play Store and Apple App Store, while leading the Clean Architecture migration of PesantrenQu e-POS v2.",
+    "I'm a Mobile & Flutter Engineer with 2+ years of hands-on experience designing, automating, and shipping cross-platform mobile applications, production mobile CI/CD pipelines (Fastlane, Fastlane Match, GitHub Actions), Flutter Web ERPs, and developer productivity tools.",
+    "At PT Solusi Infotech Semesta Indonesia (SIESTA), I maintain a multi-brand white-label Flutter platform powering PesantrenQu and 60 partner app distributions across Google Play Store and Apple App Store—backed by modular Android/iOS Fastlane lanes (build, signing, deploy, promote), Match code signing, and automated store metadata workflows—while leading the Clean Architecture migration of PesantrenQu e-POS v2.",
     "Alongside product engineering, I build open-source developer tools—including published native Kotlin plugins for Android Studio and IntelliJ IDEA—and am actively expanding my native Android craft across Jetpack Compose and Kotlin Multiplatform (KMP).",
   ],
   socials: [
@@ -56,7 +56,7 @@ export const profile = {
     {
       title: "Automated Release Discipline",
       detail:
-        "Shipping to 60+ Play Store and App Store targets requires reproducible flavor configs, Fastlane pipelines, and zero manual release guesswork.",
+        "Shipping to 60+ Play Store and App Store targets requires reproducible flavor configs, modular Fastlane lanes (build, signing, deploy, promote), Fastlane Match code signing, GitHub Actions CI/CD, and zero manual release guesswork.",
     },
     {
       title: "Tooling Where Friction Appears",
