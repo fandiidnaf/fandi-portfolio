@@ -14,15 +14,9 @@ Read `PRODUCT.md`, `DESIGN.md`, and `docs/architecture.md` before modifying rout
 - **Deployment:** Vercel (`main` → production `https://www.fandiidnaf.dev/`, `feat/v2` → preview)
 - **CI:** `.github/workflows/ci.yml` (`actions/checkout@v7`, `oven-sh/setup-bun@v2`)
 
-### Verification Commands
+### Verification (Enforced by Loop Engineering)
 
-```bash
-bun run typecheck   # tsc --noEmit
-bun run lint        # eslint .
-bun run build       # next build
-```
-
-All three checks must pass with zero errors before committing UI or data changes.
+Deterministic checks (typecheck, ESLint, build, anti-gaming, secret scanning, and repo policy guards) are enforced by `scripts/loop/verify.sh` (`fast` | `commit` | `full` | `status`), wired into Git hooks, CI, and AI-harness Stop hooks. Run `bash scripts/loop/verify.sh fast` before reporting completion; use `scripts/loop/review-prompt.md` when a review reminder is emitted.
 
 ---
 

@@ -11,13 +11,33 @@ bun run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Verification
+## Verification & Loop Engineering
 
 ```bash
-bun run typecheck
-bun run lint
-bun run build
+bash scripts/loop/verify.sh fast     # diff-scoped checks + strict policy guards
+bash scripts/loop/verify.sh commit   # staged ESLint + typecheck + anti-gaming + secrets
+bash scripts/loop/verify.sh full     # CI-equivalent full verification (typecheck, lint, build)
+bash scripts/loop/verify.sh status   # inspect detected tools and active overrides
 ```
+
+### Local Hook Setup
+
+Git hooks do not activate automatically on clone. Enable them once per clone (requires `bash` and `python3` — native on macOS/Linux, or WSL / Git Bash on Windows):
+
+```bash
+git config core.hooksPath .githooks
+```
+
+Put personal AI-harness overrides in gitignored local files (e.g., `.claude/settings.local.json`) rather than shared team configs.
+
+### Emergency Overrides (Strictly Separated)
+
+- `LOOP_SKIP=1` — temporarily bypass a local hook for WIP work (CI still enforces full verification).
+- `LOOP_ALLOW_SUPPRESS=1` — allow newly added lint/type suppressions only.
+- `LOOP_ALLOW_TEST_REMOVAL=1` — allow test skips or net assertion deletions only.
+- `LOOP_ALLOW_SECRET_FP=1` — last-resort override for a verified secret-scan false positive only. **Never bypassed by `LOOP_ALLOW_SUPPRESS` or `LOOP_ALLOW_TEST_REMOVAL`.**
+- `LOOP_MAX_ATTEMPTS=N` — override retry cap for Stop hooks (default: `3`).
+- `LOOP_VERBOSE=1` — show full uncompressed verification output.
 
 ## Documentation Index
 
