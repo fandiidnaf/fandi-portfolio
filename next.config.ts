@@ -48,6 +48,16 @@ const nextConfig: NextConfig = {
         destination: "/oss/smart_sketch/:path*",
         permanent: true,
       },
+      {
+        source: "/flutter-blueprint",
+        destination: "/oss/flutter-blueprint/",
+        permanent: true,
+      },
+      {
+        source: "/flutter-blueprint/:path*",
+        destination: "/oss/flutter-blueprint/:path*",
+        permanent: true,
+      },
     ];
   },
   async rewrites() {
@@ -67,6 +77,14 @@ const nextConfig: NextConfig = {
       {
         source: "/oss/appcast-generator/:path*",
         destination: `${GITHUB_PAGES_ORIGIN}/appcast-generator/:path*`,
+      },
+      {
+        source: "/oss/flutter-blueprint",
+        destination: `${GITHUB_PAGES_ORIGIN}/flutter-blueprint/`,
+      },
+      {
+        source: "/oss/flutter-blueprint/:path*",
+        destination: `${GITHUB_PAGES_ORIGIN}/flutter-blueprint/:path*`,
       },
     ];
   },
