@@ -33,14 +33,14 @@ list_changed_files() {
     else
       git diff --name-only --cached --diff-filter=ACMRD 2>/dev/null || true
     fi
-    git ls-files --others --exclude-standard -- . ':(exclude).agy-profile' 2>/dev/null || true
+    git ls-files --others --exclude-standard 2>/dev/null || true
   } | sort -u
 }
 
 is_relevant_fast_file() {
   local f="$1"
   case "$f" in
-    .agy-profile|*.md|docs/*|*.txt|*.pdf|*.png|*.jpg|*.jpeg|*.webp|*.gif|*.ico)
+    *.md|docs/*|*.txt|*.pdf|*.png|*.jpg|*.jpeg|*.webp|*.gif|*.ico)
       # Still wake up if compliance assets are touched or deleted
       case "$f" in
         public/app-ads.txt|public/google0f28e4ba386520d1.html) return 0 ;;
@@ -87,7 +87,7 @@ else:
     numstat = git_out(["diff", "--numstat", "HEAD"])
     untracked = [
         line.strip()
-        for line in git_out(["ls-files", "--others", "--exclude-standard", "--", ".", ":(exclude).agy-profile"]).splitlines()
+        for line in git_out(["ls-files", "--others", "--exclude-standard"]).splitlines()
         if line.strip()
     ]
 

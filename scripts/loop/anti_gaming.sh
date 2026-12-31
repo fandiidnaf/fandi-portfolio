@@ -156,7 +156,7 @@ fi
 
 UNTRACKED_LIST=""
 if [ "$SCAN_UNTRACKED" -eq 1 ]; then
-  UNTRACKED_LIST="$(git ls-files --others --exclude-standard -- . ':(exclude).agy-profile' ':(exclude)bun.lock' ':(exclude)*.tsbuildinfo' 2>/dev/null || true)"
+  UNTRACKED_LIST="$(git ls-files --others --exclude-standard -- . ':(exclude)bun.lock' ':(exclude)*.tsbuildinfo' 2>/dev/null || true)"
 fi
 
 DIFF_TMP="$(mktemp "${TMPDIR:-/tmp}/loop-diff-XXXXXX")"
