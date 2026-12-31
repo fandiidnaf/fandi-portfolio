@@ -47,7 +47,7 @@ export const projects: ProjectItem[] = [
       "Unified multi-brand runtime configuration and per-flavor bundle/applicationId mapping from a single Flutter codebase.",
       "Automated brand asset generation (launcher icons, splash screens, identity resources) via custom Dart CLI scripts.",
       "Dynamic deep-link routing supporting shared flagship paths and partner-specific institutional namespaces.",
-      "Automated Android and iOS build/release lanes orchestrated via Fastlane.",
+      "Automated Android and iOS CI/CD release orchestration using GitHub Actions, modular Fastlane lanes (build, signing, deploy, promote), Fastlane Match code signing, multi-brand store metadata, and App Store Connect entitlements automation.",
     ],
     outcomes: [
       "Maintains 60 active white-label partner distributions alongside the flagship PesantrenQu app.",
@@ -58,6 +58,8 @@ export const projects: ProjectItem[] = [
       "Dart",
       "Multi-Flavor",
       "Fastlane",
+      "Fastlane Match",
+      "GitHub Actions CI/CD",
       "Firebase",
       "Deep Linking",
       "Android & iOS",

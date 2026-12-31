@@ -39,8 +39,9 @@ export default function HomePage() {
           <p className="max-w-[65ch] text-base leading-relaxed text-muted sm:text-lg">
             Hi, I&apos;m {profile.name} — a {profile.role} shipping multi-brand
             white-label Flutter platforms across 60 partner Google Play and App
-            Store distributions, native Android/iOS integrations, and JetBrains
-            Marketplace IDE plugins.
+            Store distributions, automated mobile CI/CD pipelines (Fastlane,
+            Match, GitHub Actions), native Android/iOS integrations, and
+            JetBrains Marketplace IDE plugins.
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <Link
@@ -90,6 +91,12 @@ export default function HomePage() {
               <span className="font-medium text-ink">White-Label Scale</span>
               <span className="font-mono tabular-data text-accent">
                 60 Partner Store Apps
+              </span>
+            </div>
+            <div className="flex items-center justify-between px-4 py-3 text-xs">
+              <span className="font-medium text-ink">Mobile CI/CD</span>
+              <span className="font-mono text-muted">
+                Fastlane · Match · Actions
               </span>
             </div>
             <div className="flex items-center justify-between px-4 py-3 text-xs">
