@@ -99,7 +99,7 @@ export function ContactForm() {
           placeholder="Your name"
           value={form.name}
           onChange={(e) => setForm({ ...form, name: e.target.value })}
-          className="h-11 w-full border border-hairline bg-canvas px-3.5 text-sm text-ink placeholder:text-muted/60 focus:border-accent focus:outline-none"
+          className="h-11 w-full border border-hairline bg-canvas px-3.5 text-sm text-ink placeholder:text-muted focus:border-accent focus:outline-none"
         />
       </div>
 
@@ -117,7 +117,7 @@ export function ContactForm() {
           placeholder="you@company.com"
           value={form.email}
           onChange={(e) => setForm({ ...form, email: e.target.value })}
-          className="h-11 w-full border border-hairline bg-canvas px-3.5 text-sm text-ink placeholder:text-muted/60 focus:border-accent focus:outline-none"
+          className="h-11 w-full border border-hairline bg-canvas px-3.5 text-sm text-ink placeholder:text-muted focus:border-accent focus:outline-none"
         />
       </div>
 
@@ -135,7 +135,7 @@ export function ContactForm() {
           placeholder="Share context on the role, mobile architecture project, or collaboration..."
           value={form.message}
           onChange={(e) => setForm({ ...form, message: e.target.value })}
-          className="w-full resize-y border border-hairline bg-canvas p-3.5 text-sm text-ink placeholder:text-muted/60 focus:border-accent focus:outline-none"
+          className="w-full resize-y border border-hairline bg-canvas p-3.5 text-sm text-ink placeholder:text-muted focus:border-accent focus:outline-none"
         />
       </div>
 
