@@ -45,7 +45,7 @@ export default function WorkPage() {
               <h2 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
                 PesantrenQu v2 white-label distribution ledger
               </h2>
-              <p className="max-w-[68ch] text-sm leading-relaxed text-muted">
+              <p className="max-w-[62ch] text-sm leading-relaxed text-muted">
                 {partnerPlatformSummary.description} Selected public store
                 distributions from the{" "}
                 <span className="font-mono text-ink">

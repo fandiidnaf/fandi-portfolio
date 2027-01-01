@@ -89,7 +89,7 @@ export default function CvPage() {
               <h2 className="text-3xl font-bold tracking-tight text-ink">
                 {profile.name}
               </h2>
-              <p className="mt-1 font-mono text-sm font-semibold uppercase tracking-wider text-accent">
+              <p className="mt-1 text-sm font-medium text-accent">
                 {profile.role} · {profile.subtitle}
               </p>
               <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs text-muted">
@@ -127,7 +127,7 @@ export default function CvPage() {
                 <h3 className="border-b border-hairline pb-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-accent">
                   Professional Summary
                 </h3>
-                <p className="text-sm leading-relaxed text-muted">
+                <p className="max-w-[58ch] text-sm leading-relaxed text-muted print:max-w-none">
                   {cvSummary}
                 </p>
               </section>
@@ -152,7 +152,7 @@ export default function CvPage() {
                         · {exp.location}
                       </span>
                     </div>
-                    <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted">
+                    <ul className="max-w-[58ch] list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted print:max-w-none">
                       {exp.highlights.map((bullet, idx) => (
                         <li key={idx}>{bullet}</li>
                       ))}
@@ -179,10 +179,10 @@ export default function CvPage() {
                         Google Play Store
                       </span>
                     </div>
-                    <p className="text-sm leading-relaxed text-muted">
+                    <p className="max-w-[58ch] text-sm leading-relaxed text-muted print:max-w-none">
                       {smartSketch.summary}
                     </p>
-                    <p className="font-mono text-[11px] text-muted/90">
+                    <p className="font-mono text-xs text-muted/90">
                       {smartSketch.stack.join(" · ")}
                     </p>
                   </div>
@@ -210,17 +210,17 @@ export default function CvPage() {
                           {item.categoryLabel}
                         </span>
                       </div>
-                      <p className="text-sm leading-relaxed text-muted">
+                      <p className="max-w-[58ch] text-sm leading-relaxed text-muted print:max-w-none">
                         {item.summary}
                       </p>
                       {item.highlights.length > 0 && (
-                        <ul className="list-disc space-y-1 pl-5 text-xs leading-relaxed text-muted">
+                        <ul className="max-w-[58ch] list-disc space-y-1 pl-5 text-xs leading-relaxed text-muted print:max-w-none">
                           {item.highlights.map((point, idx) => (
                             <li key={idx}>{point}</li>
                           ))}
                         </ul>
                       )}
-                      <p className="font-mono text-[11px] text-muted/90">
+                      <p className="font-mono text-xs text-muted/90">
                         {item.stack.join(" · ")}
                       </p>
                     </div>

@@ -28,7 +28,7 @@ export default function HomePage() {
       headerTop={
         <div className="inline-flex items-center gap-2 border border-live/30 bg-live-bg px-3 py-1 font-mono text-xs text-live">
           <span
-            className="h-2 w-2 rounded-full bg-live animate-pulse"
+            className="h-2 w-2 rounded-full bg-live"
             aria-hidden="true"
           />
           <span>{profile.availability.status}</span>
@@ -43,23 +43,23 @@ export default function HomePage() {
             Match, GitHub Actions), native Android/iOS integrations, and
             JetBrains Marketplace IDE plugins.
           </p>
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Link
               href="/work"
-              className="inline-flex h-11 items-center gap-2 bg-accent px-5 text-sm font-medium text-white transition-all duration-150 hover:bg-accent-ink active:scale-[0.98]"
+              className="inline-flex h-11 w-full items-center justify-center gap-2 bg-accent px-5 text-sm font-medium text-white transition-all duration-150 hover:bg-accent-ink active:scale-[0.98] sm:w-auto"
             >
               <span>Explore Shipped Work</span>
               <ArrowRight className="h-4 w-4" strokeWidth={1.7} />
             </Link>
             <Link
               href="/oss"
-              className="inline-flex h-11 items-center gap-2 border border-hairline bg-surface px-5 text-sm font-medium text-ink transition-all duration-150 hover:border-ink active:scale-[0.98]"
+              className="inline-flex h-11 w-full items-center justify-center gap-2 border border-hairline bg-surface px-5 text-sm font-medium text-ink transition-all duration-150 hover:border-ink active:scale-[0.98] sm:w-auto"
             >
               <span>Open Source &amp; Tooling</span>
             </Link>
             <Link
               href="/cv"
-              className="inline-flex h-11 items-center gap-2 px-3 text-sm font-medium text-muted underline decoration-hairline underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+              className="inline-flex h-11 items-center justify-center gap-2 px-3 text-sm font-medium text-muted underline decoration-hairline underline-offset-4 transition-colors hover:text-accent hover:decoration-accent sm:justify-start"
             >
               <FileText className="h-4 w-4" strokeWidth={1.6} />
               <span>Curriculum Vitae</span>
@@ -256,14 +256,14 @@ export default function HomePage() {
               <MotionListItem key={item.slug}>
                 <div className="grid gap-4 p-5 transition-colors hover:bg-canvas/60 md:grid-cols-12 md:items-center">
                   <div className="space-y-1 md:col-span-4">
-                    <div className="font-mono text-xs text-accent">
-                      {item.categoryLabel}
-                    </div>
                     <h3 className="text-lg font-semibold text-ink">
                       {item.name}
                     </h3>
+                    <div className="font-mono text-xs text-accent">
+                      {item.categoryLabel}
+                    </div>
                   </div>
-                  <p className="text-sm leading-relaxed text-muted md:col-span-5">
+                  <p className="max-w-[60ch] text-sm leading-relaxed text-muted md:col-span-5">
                     {item.summary}
                   </p>
                   <div className="flex flex-wrap items-center gap-2 md:col-span-3 md:justify-end">

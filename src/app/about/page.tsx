@@ -95,55 +95,61 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Full Experience Timeline */}
+      {/* Concise Experience Timeline (full bullets live in /cv) */}
       <section className="border-b border-hairline bg-canvas">
         <div className="mx-auto max-w-6xl px-6 py-16">
-          <ScrollReveal>
-            <h2 className="mb-8 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+          <ScrollReveal className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <h2 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
               Work experience
             </h2>
+            <Link
+              href="/cv"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-colors hover:text-accent-ink"
+            >
+              <span>Full role bullets in CV</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </ScrollReveal>
-          <MotionList className="space-y-6">
+          <MotionList className="divide-y divide-hairline border border-hairline bg-surface">
             {experiences.map((exp) => (
               <MotionListItem key={exp.id}>
-                <article className="border border-hairline bg-surface p-6 md:p-8">
-                  <div className="flex flex-col justify-between gap-2 border-b border-hairline pb-4 sm:flex-row sm:items-baseline">
-                    <div>
-                      <h3 className="text-xl font-semibold text-ink">
-                        {exp.role}
-                      </h3>
-                      <p className="text-sm font-medium text-accent">
-                        {exp.company} ·{" "}
-                        <span className="text-muted">{exp.location}</span>
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      {exp.current && (
-                        <span className="border border-live/30 bg-live-bg px-2 py-0.5 font-mono text-xs text-live">
-                          Current
-                        </span>
-                      )}
-                      <span className="font-mono text-xs tabular-data text-muted">
-                        {exp.period}
+                <article className="grid gap-3 p-6 md:grid-cols-12 md:items-baseline md:gap-6">
+                  <div className="flex flex-wrap items-center gap-2 md:col-span-3 md:flex-col md:items-start md:gap-1.5">
+                    <span className="font-mono text-xs tabular-data text-muted">
+                      {exp.period}
+                    </span>
+                    {exp.current && (
+                      <span className="border border-live/30 bg-live-bg px-2 py-0.5 font-mono text-xs text-live">
+                        Current
                       </span>
-                    </div>
+                    )}
                   </div>
 
-                  <ul className="mt-5 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
-                    {exp.highlights.map((bullet, idx) => (
-                      <li key={idx}>{bullet}</li>
-                    ))}
-                  </ul>
-
-                  <div className="mt-5 flex flex-wrap gap-1.5">
-                    {exp.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="border border-hairline bg-canvas px-2.5 py-0.5 font-mono text-xs text-muted"
-                      >
-                        {tech}
+                  <div className="space-y-2 md:col-span-9">
+                    <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between">
+                      <h3 className="text-lg font-semibold text-ink">
+                        {exp.role}
+                      </h3>
+                      <span className="text-xs font-medium text-accent">
+                        {exp.company} ·{" "}
+                        <span className="text-muted">{exp.location}</span>
                       </span>
-                    ))}
+                    </div>
+
+                    <p className="max-w-[58ch] text-sm leading-relaxed text-muted">
+                      {exp.summary}
+                    </p>
+
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {exp.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="border border-hairline bg-canvas px-2.5 py-0.5 font-mono text-xs text-muted"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </article>
               </MotionListItem>
