@@ -35,7 +35,7 @@ export function OssCatalog() {
       <div
         role="tablist"
         aria-label="Filter open source projects by category"
-        className="flex flex-wrap gap-2 border-b border-hairline pb-4"
+        className="scroll-strip flex flex-nowrap gap-2 overflow-x-auto border-b border-hairline pb-4 sm:flex-wrap sm:overflow-x-visible"
       >
         {filters.map((filter) => {
           const active = activeFilter === filter.value;
@@ -46,7 +46,7 @@ export function OssCatalog() {
               aria-selected={active}
               type="button"
               onClick={() => setActiveFilter(filter.value)}
-              className={`relative inline-flex items-center gap-2 border px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer ${
+              className={`relative inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap border px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer sm:min-h-0 ${
                 active
                   ? "border-ink text-canvas"
                   : "border-hairline bg-surface text-muted hover:border-ink hover:text-ink"
@@ -86,18 +86,19 @@ export function OssCatalog() {
             className="card-frame grid gap-6 p-6 transition-colors hover:bg-canvas/50 lg:grid-cols-12"
           >
             <div className="space-y-3 lg:col-span-7">
-              <div className="font-mono text-xs text-accent">
-                {item.categoryLabel}
+              <div className="space-y-1">
+                <h2 className="text-xl font-semibold tracking-tight text-ink">
+                  {item.name}
+                </h2>
+                <div className="font-mono text-xs text-accent">
+                  {item.categoryLabel}
+                </div>
               </div>
-
-              <h2 className="text-xl font-semibold tracking-tight text-ink">
-                {item.name}
-              </h2>
-              <p className="text-sm leading-relaxed text-muted">
+              <p className="max-w-[64ch] text-sm leading-relaxed text-muted">
                 {item.summary}
               </p>
 
-              <ul className="list-disc space-y-1.5 pl-5 text-sm text-muted">
+              <ul className="max-w-[64ch] list-disc space-y-1.5 pl-5 text-sm text-muted">
                 {item.highlights.map((bullet, bulletIdx) => (
                   <li key={bulletIdx}>{bullet}</li>
                 ))}

@@ -37,7 +37,7 @@ export function WorkCatalog() {
       <div
         role="tablist"
         aria-label="Filter projects by release status"
-        className="flex flex-wrap gap-2 border-b border-hairline pb-4"
+        className="scroll-strip flex flex-nowrap gap-2 overflow-x-auto border-b border-hairline pb-4 sm:flex-wrap sm:overflow-x-visible"
       >
         {filters.map((filter) => {
           const active = activeFilter === filter.value;
@@ -48,7 +48,7 @@ export function WorkCatalog() {
               aria-selected={active}
               type="button"
               onClick={() => setActiveFilter(filter.value)}
-              className={`relative inline-flex items-center gap-2 border px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer ${
+              className={`relative inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap border px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer sm:min-h-0 ${
                 active
                   ? "border-ink text-canvas"
                   : "border-hairline bg-surface text-muted hover:border-ink hover:text-ink"
