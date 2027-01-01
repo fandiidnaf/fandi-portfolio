@@ -130,7 +130,7 @@ export default function RootLayout({
         <MotionProvider>
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+            className="fixed top-3 left-3 z-50 -translate-y-20 bg-accent px-4 py-2 text-sm font-medium text-white opacity-0 transition-transform focus:translate-y-0 focus:opacity-100"
           >
             Skip to main content
           </a>

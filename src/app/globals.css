@@ -81,6 +81,25 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+.scroll-strip {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scroll-strip::-webkit-scrollbar {
+  display: none;
+}
+
 /* Subtle architectural drafting grid used strictly in background framing */
 .blueprint-grid {
   background-image:
